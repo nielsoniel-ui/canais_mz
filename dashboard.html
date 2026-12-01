@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Televisivo MZ — STV, TVM &amp; TV Sucesso</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.14);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --radius: 14px;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --svg-label: #e2e8f0;
+      --svg-val: #94a3b8;
+      --svg-track: #1e293b;
+      --tooltip-bg: rgba(15, 23, 42, 0.96);
+      --tooltip-val: #93c5fd;
+      --note-text: #f3e8ff;
+      --social-desc: #cbd5e1;
+      --badge-red-txt: #fca5a5;
+      --badge-blue-txt: #93c5fd;
+      --badge-emerald-txt: #6ee7b7;
+      --badge-amber-txt: #fcd34d;
+      --badge-purple-txt: #d8b4fe;
+      --badge-cyan-txt: #67e8f9;
+      --hover-row: rgba(255, 255, 255, 0.02);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.1);
+      --svg-label: #1e293b;
+      --svg-val: #475569;
+      --svg-track: #e2e8f0;
+      --tooltip-bg: rgba(255, 255, 255, 0.98);
+      --tooltip-val: #2563eb;
+      --note-text: #581c87;
+      --social-desc: #334155;
+      --badge-red-txt: #b91c1c;
+      --badge-blue-txt: #1d4ed8;
+      --badge-emerald-txt: #047857;
+      --badge-amber-txt: #b45309;
+      --badge-purple-txt: #7e22ce;
+      --badge-cyan-txt: #0e7490;
+      --hover-row: rgba(15, 23, 42, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.08), transparent 35%),
+                  radial-gradient(circle at top left, rgba(59, 130, 246, 0.08), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+
+    .logo-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--bg-card);
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo-stack .logo-avatar + .logo-avatar {
+      margin-left: -10px;
+    }
+
+    .logo-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #fff;
+      vertical-align: middle;
+    }
+
+    .logo-md {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .logo-lg {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #fff;
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 { font-size: 1.48rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
+
+    .header-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .pill strong { color: var(--text); }
+
+    /* Navigation Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Broadcaster Overview Cards */
+    .broadcaster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .broadcaster-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .broadcaster-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .broadcaster-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .broadcaster-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .stat-label { color: var(--text-dim); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-weight: 700; font-size: 0.96rem; color: var(--text); margin-top: 2px; }
+
+    /* Channel Switcher inside Individual Tab */
+    .channel-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .channel-hero-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .channel-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .ch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ch-btn:hover { color: var(--text); }
+    .ch-btn.active[data-ch="STV"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .ch-btn.active[data-ch="TVM"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .ch-btn.active[data-ch="TV Sucesso"] { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--kpi-color, var(--accent));
+    }
+
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--text-dim); }
+
+    /* Grid Layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 24px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Interactive Chart Controls */
+    .chart-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover { color: var(--text); }
+    .mini-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .svg-chart-wrap { width: 100%; overflow-x: auto; position: relative; }
+    svg.interactive-svg { width: 100%; height: auto; display: block; user-select: none; }
+    .svg-bar { transition: filter 0.15s ease; cursor: pointer; }
+    .svg-bar:hover { filter: brightness(1.18); }
+
+    /* Floating Tooltip */
+    #chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background: var(--tooltip-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      color: var(--text);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      display: none;
+      max-width: 280px;
+    }
+    #chart-tooltip .tt-title { font-weight: 700; margin-bottom: 3px; }
+    #chart-tooltip .tt-val { color: var(--tooltip-val); font-weight: 600; }
+    #chart-tooltip .tt-sub { color: var(--text-muted); font-size: 0.76rem; margin-top: 3px; }
+
+    /* Social Cards */
+    .social-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .social-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .social-name { font-weight: 700; font-size: 1rem; }
+
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+    .badge-red { background: var(--accent-soft); color: var(--badge-red-txt); }
+    .badge-blue { background: var(--blue-soft); color: var(--badge-blue-txt); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--badge-emerald-txt); }
+    .badge-amber { background: var(--amber-soft); color: var(--badge-amber-txt); }
+    .badge-purple { background: var(--purple-soft); color: var(--badge-purple-txt); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--badge-cyan-txt); }
+    .badge-slate { background: var(--bg-elevated); color: var(--text-muted); }
+
+    /* Filters & Inputs */
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; align-items: center; }
+    .input, .select {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input { min-width: 240px; flex: 1; max-width: 360px; }
+    .input:focus, .select:focus { border-color: var(--blue); }
+
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #273549; }
+
+    /* Weekly Schedule Matrix */
+    .schedule-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
+    table.schedule-table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    .schedule-table th, .schedule-table td { border: 1px solid var(--border); padding: 10px; vertical-align: top; text-align: left; }
+    .schedule-table th {
+      background: var(--bg-elevated);
+      font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
+      position: sticky; top: 0;
+    }
+    .schedule-table td.time-col {
+      background: rgba(30, 41, 59, 0.55);
+      font-weight: 700; font-size: 0.84rem; color: var(--text);
+      width: 82px; white-space: nowrap; text-align: center; vertical-align: middle;
+    }
+
+    .prog-chip { padding: 7px 9px; border-radius: 8px; margin-bottom: 6px; font-size: 0.78rem; border-left: 3px solid transparent; background: var(--bg-elevated); }
+    .prog-chip:last-child { margin-bottom: 0; }
+    .prog-chip .prog-title { font-weight: 700; color: var(--text); display: block; }
+    .prog-chip .prog-meta { font-size: 0.71rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    .cat-info { border-left-color: var(--blue); background: rgba(59, 130, 246, 0.12); }
+    .cat-ent { border-left-color: var(--accent); background: rgba(239, 68, 68, 0.12); }
+    .cat-deb { border-left-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+    .cat-fic { border-left-color: var(--purple); background: rgba(168, 85, 247, 0.12); }
+    .cat-other { border-left-color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; font-size: 0.8rem; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* Data & Comparison Tables */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
+    table.data-table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 0.86rem; }
+    .data-table th, .data-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .data-table th { background: var(--bg-elevated); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .data-table tr:hover td { background: var(--hover-row); }
+
+    .th-channel { display: flex; align-items: center; gap: 8px; }
+
+    .note-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--purple-soft);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      font-size: 0.85rem;
+      color: var(--note-text);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .kpi-value { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="chart-tooltip"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-stack">
+          <img src="assets/logo_stv.jpg" alt="STV" class="logo-avatar" />
+          <img src="assets/logo_tvm.jpg" alt="TVM" class="logo-avatar" />
+          <img src="assets/logo_tv_sucesso.jpg" alt="TV Sucesso" class="logo-avatar" />
+        </div>
+        <div>
+          <h1>Dashboard Televisivo MZ — STV, TVM &amp; TV Sucesso</h1>
+          <div class="subtitle">Comparação entre emissoras, análise individual, grelha semanal e base de dados completa</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="pill">Fontes: <strong>stv_dados.csv</strong> &amp; <strong>tvm_e_tv_sucesso_dados.csv</strong></span>
+        <span class="pill">Registos: <strong>61</strong></span>
+        <button id="theme-toggle" class="btn" type="button" aria-label="Alternar tema">☀️ Tema Claro</button>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="comparison">Comparação Geral</button>
+      <button class="tab-btn" data-tab="individual">Informação Individual</button>
+      <button class="tab-btn" data-tab="schedule">Grelha Semanal de TV</button>
+      <button class="tab-btn" data-tab="table">Base de Dados (61 Registos)</button>
+    </div>
+
+    <!-- TAB 1: COMPARAÇÃO GERAL -->
+    <section id="tab-comparison" class="tab-panel active">
+      <div class="broadcaster-grid">
+        <div class="broadcaster-card" data-jump="STV" title="Clique para ver detalhes individuais da STV">
+          <div class="broadcaster-head">
+            <img src="assets/logo_stv.jpg" alt="Logo STV" class="logo-md" />
+            <div>
+              <div style="font-weight: 700; font-size: 1.05rem;">STV — SOICO Televisão</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Canal privado • 2 canais YouTube</div>
+            </div>
+          </div>
+          <div class="broadcaster-stats">
+            <div><div class="stat-label">YouTube (Soma)</div><div class="stat-val">160.800 inscritos</div></div>
+            <div><div class="stat-label">Vídeos</div><div class="stat-val">2.810+ vídeos</div></div>
+            <div><div class="stat-label">Programas TV</div><div class="stat-val">25 programas</div></div>
+            <div><div class="stat-label">Destaque</div><div class="stat-val">STV Notícias ~14k/post</div></div>
+          </div>
+        </div>
+
+        <div class="broadcaster-card" data-jump="TVM" title="Clique para ver detalhes individuais da TVM">
+          <div class="broadcaster-head">
+            <img src="assets/logo_tvm.jpg" alt="Logo TVM" class="logo-md" />
+            <div>
+              <div style="font-weight: 700; font-size: 1.05rem;">TVM — Televisão de Moçambique</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Canal público de Moçambique</div>
+            </div>
+          </div>
+          <div class="broadcaster-stats">
+            <div><div class="stat-label">YouTube</div><div class="stat-val">115.000 inscritos</div></div>
+            <div><div class="stat-label">Views Totais</div><div class="stat-val">16,0M (7.023 víd.)</div></div>
+            <div><div class="stat-label">Programas TV</div><div class="stat-val">15 programas</div></div>
+            <div><div class="stat-label">Média Views/Post</div><div class="stat-val">1.600 a 3.700</div></div>
+          </div>
+        </div>
+
+        <div class="broadcaster-card" data-jump="TV Sucesso" title="Clique para ver detalhes individuais da TV Sucesso">
+          <div class="broadcaster-head">
+            <img src="assets/logo_tv_sucesso.jpg" alt="Logo TV Sucesso" class="logo-md" />
+            <div>
+              <div style="font-weight: 700; font-size: 1.05rem;">TV Sucesso Moçambique</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Canal privado • Líder digital</div>
+            </div>
+          </div>
+          <div class="broadcaster-stats">
+            <div><div class="stat-label">YouTube</div><div class="stat-val">570.000 inscritos</div></div>
+            <div><div class="stat-label">Views Totais</div><div class="stat-val">104,4M (9.482 víd.)</div></div>
+            <div><div class="stat-label">Instagram</div><div class="stat-val">290.300 seguidores</div></div>
+            <div><div class="stat-label">Programas TV</div><div class="stat-val">8 programas</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--kpi-color: var(--emerald);">
+          <div class="kpi-label">Líder YouTube (Inscritos)</div>
+          <div class="kpi-value">570.000</div>
+          <div class="kpi-sub">TV Sucesso (~3,5x STV soma • ~5,0x TVM)</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--cyan);">
+          <div class="kpi-label">Líder YouTube (Views Totais)</div>
+          <div class="kpi-value">104,4M</div>
+          <div class="kpi-sub">TV Sucesso (104.422.075) vs. TVM (16.015.951)</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--accent);">
+          <div class="kpi-label">Total Inscritos (3 Emissoras)</div>
+          <div class="kpi-value">845.800</div>
+          <div class="kpi-sub">570k Sucesso + 160,8k STV + 115k TVM</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--amber);">
+          <div class="kpi-label">Programas Mapeados</div>
+          <div class="kpi-value">48</div>
+          <div class="kpi-sub">25 STV • 15 TVM • 8 TV Sucesso</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Gráfico Interativo — YouTube por Canal</div>
+              <div class="card-desc">Passe o rato sobre as barras ou alterne a métrica</div>
+            </div>
+            <div class="chart-controls" id="comp-yt-controls">
+              <button class="mini-btn active" data-metric="subs">Inscritos</button>
+              <button class="mini-btn" data-metric="avgViews">Média Views/Post</button>
+              <button class="mini-btn" data-metric="videos">Vídeos Publicados</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="comp-yt-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Programas de TV Mapeados por Emissora</div>
+              <div class="card-desc">Passe o rato sobre as barras para ver a cobertura de grelha</div>
+            </div>
+            <span class="badge badge-amber">48 Programas</span>
+          </div>
+          <div class="svg-chart-wrap" id="comp-prog-chart"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dimensão</th>
+              <th><span class="th-channel"><img src="assets/logo_stv.jpg" alt="STV" class="logo-sm" /> STV</span></th>
+              <th><span class="th-channel"><img src="assets/logo_tvm.jpg" alt="TVM" class="logo-sm" /> TVM</span></th>
+              <th><span class="th-channel"><img src="assets/logo_tv_sucesso.jpg" alt="TV Sucesso" class="logo-sm" /> TV Sucesso</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Natureza</strong></td>
+              <td>Canal privado (SOICO Televisão)</td>
+              <td>Canal público de Moçambique</td>
+              <td>Canal privado</td>
+            </tr>
+            <tr>
+              <td><strong>Instagram</strong></td>
+              <td>Conta ativa (N/D)</td>
+              <td>Conta ativa (N/D)</td>
+              <td><strong>290.300 seguidores</strong> (StarNgage)</td>
+            </tr>
+            <tr>
+              <td><strong>Facebook &amp; TikTok</strong></td>
+              <td>Ativos (FB como principal alcance)</td>
+              <td>Ativos (transmissões e notícias)</td>
+              <td>Ativos (forte alcance em diretos no FB)</td>
+            </tr>
+            <tr>
+              <td><strong>Programas no CSV</strong></td>
+              <td><strong>25 programas</strong> (grelha 08h00–22h00)</td>
+              <td><strong>15 programas</strong> (grelha 05h45–22h30)</td>
+              <td><strong>8 programas</strong> (foco social/atualidade)</td>
+            </tr>
+            <tr>
+              <td><strong>Informativo 13h00</strong></td>
+              <td><em>Telejornal da Tarde</em> (Seg–Sex)</td>
+              <td><em>Jornal da Tarde</em> (Todos os dias)</td>
+              <td><em>Jornal da 1 (1 PM News)</em> (Diário)</td>
+            </tr>
+            <tr>
+              <td><strong>Horário Nobre (~20h00)</strong></td>
+              <td><em>Jornal da Noite</em> (19h55, diário)</td>
+              <td><em>Telejornal</em> (20h00, diário)</td>
+              <td><em>Jornal Principal</em> (Noite)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: INFORMAÇÃO INDIVIDUAL POR CANAL -->
+    <section id="tab-individual" class="tab-panel">
+      <div class="channel-hero">
+        <div class="channel-hero-info">
+          <img id="ind-hero-logo" src="assets/logo_stv.jpg" alt="Logo Canal" class="logo-lg" />
+          <div>
+            <h2 id="ind-hero-title" style="font-size: 1.2rem; font-weight: 700;">STV — SOICO Televisão</h2>
+            <div id="ind-subtitle" style="font-size: 0.85rem; color: var(--text-muted);"></div>
+          </div>
+        </div>
+        <div class="channel-pills">
+          <button class="ch-btn active" data-ch="STV"><img src="assets/logo_stv.jpg" alt="" class="logo-sm" /> STV</button>
+          <button class="ch-btn" data-ch="TVM"><img src="assets/logo_tvm.jpg" alt="" class="logo-sm" /> TVM</button>
+          <button class="ch-btn" data-ch="TV Sucesso"><img src="assets/logo_tv_sucesso.jpg" alt="" class="logo-sm" /> TV Sucesso</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="ind-kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="ind-digital-title">Desempenho Digital</div>
+              <div class="card-desc" id="ind-digital-desc">Passe o rato para ver os detalhes</div>
+            </div>
+            <span class="badge badge-cyan" id="ind-digital-badge">YouTube / Redes</span>
+          </div>
+          <div class="svg-chart-wrap" id="ind-digital-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Distribuição da Programação por Género</div>
+              <div class="card-desc" id="ind-genre-desc">Passe o rato sobre as barras</div>
+            </div>
+            <span class="badge badge-amber" id="ind-genre-badge">Programas</span>
+          </div>
+          <div class="svg-chart-wrap" id="ind-genre-chart"></div>
+        </div>
+      </div>
+
+      <h2 style="font-size: 1.08rem; margin-bottom: 14px;">Plataformas Digitais</h2>
+      <div class="grid-3" id="ind-social-cards"></div>
+
+      <h2 style="font-size: 1.08rem; margin-bottom: 14px;">Lista de Programas e Horários</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Programa</th>
+              <th>Canal / Conta</th>
+              <th>Género</th>
+              <th>Horário / Observações</th>
+            </tr>
+          </thead>
+          <tbody id="ind-programs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRELHA SEMANAL DE TV -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="filters">
+        <select id="sched-broadcaster" class="select">
+          <option value="all">Todas as Emissoras (STV + TVM + TV Sucesso)</option>
+          <option value="STV" selected>STV (24 programas com horário)</option>
+          <option value="TVM">TVM (15 programas com horário)</option>
+          <option value="TV Sucesso">TV Sucesso (2 programas com horário fixo)</option>
+        </select>
+        <select id="sched-genre" class="select">
+          <option value="all">Todos os Géneros</option>
+          <option value="Informativo">Informativo</option>
+          <option value="Entretenimento">Entretenimento</option>
+          <option value="Debate / Opinião">Debate / Opinião</option>
+          <option value="Ficção / Telenovela">Ficção / Telenovela</option>
+          <option value="Temáticos / Cultura / Infantil">Temáticos / Cultura / Infantil</option>
+        </select>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background: var(--blue);"></span>Informativo</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--accent);"></span>Entretenimento</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--amber);"></span>Debate / Opinião</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--purple);"></span>Ficção / Telenovela</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--emerald);"></span>Temáticos / Cultura / Infantil</span>
+      </div>
+
+      <div class="schedule-wrap">
+        <table class="schedule-table" id="schedule-table"></table>
+      </div>
+
+      <div class="note-banner" id="schedule-notes"></div>
+    </section>
+
+    <!-- TAB 4: BASE DE DADOS COMPLETA -->
+    <section id="tab-table" class="tab-panel">
+      <div class="filters">
+        <input type="text" id="table-search" class="input" placeholder="Pesquisar emissora, programa, plataforma, horário..." />
+        <select id="table-broadcaster" class="select">
+          <option value="all">Todas as Emissoras</option>
+          <option value="STV">STV (30)</option>
+          <option value="TVM">TVM (19)</option>
+          <option value="TV Sucesso">TV Sucesso (12)</option>
+        </select>
+        <select id="table-category" class="select">
+          <option value="all">Todas as Categorias</option>
+          <option value="Redes Sociais">Redes Sociais (13)</option>
+          <option value="Programação">Programação (48)</option>
+        </select>
+        <button class="btn" id="export-csv-btn">Exportar Filtro (CSV)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Emissora</th>
+              <th>Categoria</th>
+              <th>Elemento / Plataforma</th>
+              <th>Canal / Conta</th>
+              <th>Seguidores / Inscritos</th>
+              <th>Média Views/Post</th>
+              <th>Views Totais / Vídeos</th>
+              <th>Horário / Observações</th>
+            </tr>
+          </thead>
+          <tbody id="data-tbody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top: 10px; font-size: 0.82rem; color: var(--text-muted);" id="table-count"></div>
+    </section>
+  </div>
+
+  <script>
+    // Theme toggle (dark / light) with localStorage persistence
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      if (theme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        themeToggleBtn.textContent = "🌙 Tema Escuro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggleBtn.textContent = "☀️ Tema Claro";
+      }
+      localStorage.setItem("tv_mz_theme", theme);
+    }
+    applyTheme(localStorage.getItem("tv_mz_theme") || "dark");
+    themeToggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(current === "light" ? "dark" : "light");
+    });
+
+    const LOGOS = {
+      "STV": "assets/logo_stv.jpg",
+      "TVM": "assets/logo_tvm.jpg",
+      "TV Sucesso": "assets/logo_tv_sucesso.jpg"
+    };
+
+    const RAW_STV_CSV = `Categoria;Elemento_ou_Plataforma;Canal_ou_Conta;Seguidores_ou_Inscritos;Media_Visualizacoes_por_Post;Visualizacoes_Totais_Canal;Horario_ou_Observacoes
+Redes Sociais;YouTube (Canal Principal);STV | SOICO Televisão (@soicotelevisao);88500;~650 a 1500;N/D (610 vídeos publicados);Focado em entretenimento, lifestyle, programas e talentos
+Redes Sociais;YouTube (Canal Informativo);STV Notícias (@STVNotícias);72300;~12000 a 16000;N/D (2200+ vídeos publicados);Focado em telejornais, atualidade política e reportagens
+Redes Sociais;Facebook;STV / STV Notícias;N/D (Página oficial ativa);N/D (Variável por publicação);N/D;Principal plataforma de alcance digital e transmissões em direto em Moçambique
+Redes Sociais;Instagram;STV / STV Notícias;N/D (Conta oficial ativa);N/D;N/D;Divulgação de trechos de programas, bastidores e notícias rápidas
+Redes Sociais;TikTok;STV / STV Notícias;N/D (Conta oficial ativa);N/D;N/D;Clipes curtos de entretenimento e destaques informativos
+Programação;Manhãs Alegres;STV;N/A;N/A;N/A;Segunda a Sexta (09h00) - Entretenimento / Magazine matinal
+Programação;Telejornal da Tarde;STV / STV Notícias;N/A;N/A;N/A;Segunda a Sexta (13h00) - Informativo
+Programação;Linha Aberta;STV;N/A;N/A;N/A;Segunda, Terça, Quarta e Sexta (13h30) - Debate e atualidade
+Programação;Eco África;STV;N/A;N/A;N/A;Quinta-feira (13h30) - Ambiente e sustentabilidade
+Programação;Casa Cheia;STV;N/A;N/A;N/A;Segunda a Sexta (16h00) - Entretenimento
+Programação;Bate Aqui;STV;N/A;N/A;N/A;Segunda a Sexta (18h00) - Entretenimento juvenil / música
+Programação;Jornal da Noite;STV / STV Notícias;N/A;N/A;N/A;Todos os dias (19h55) - Principal bloco informativo
+Programação;Telenovela Índico;STV;N/A;N/A;N/A;Ficção nacional (anteriormente exclusiva na STV Play)
+Programação;Cabo Amor e Desejo;STV;N/A;N/A;N/A;Segunda a Quinta e Sábado (21h00) - Telenovela
+Programação;Noite Informativa;STV / STV Notícias;N/A;N/A;N/A;Sexta-feira (21h00) - Informativo
+Programação;Pontos de Vista;STV;N/A;N/A;N/A;Domingo (21h00) - Análise e opinião
+Programação;Ao Ataque;STV;N/A;N/A;N/A;Segunda-feira (22h00) - Debate desportivo
+Programação;Pontos nos II;STV;N/A;N/A;N/A;Terça-feira (22h00) - Debate e opinião
+Programação;Grande Entrevista;STV;N/A;N/A;N/A;Quarta-feira (22h00) - Entrevistas de fundo
+Programação;O País Económico;STV;N/A;N/A;N/A;Quinta-feira (22h00) - Economia e negócios
+Programação;Sextou com a Juju;STV;N/A;N/A;N/A;Sexta-feira (22h00) - Entretenimento
+Programação;Moz Kids;STV;N/A;N/A;N/A;Sábado e Domingo (08h00) - Infantil
+Programação;Gente que Faz;STV;N/A;N/A;N/A;Sábado (08h30) - Histórias inspiradoras
+Programação;Falar de Mim;STV;N/A;N/A;N/A;Sábado (12h00) - Entrevista / Perfil
+Programação;Sabes + do Que Nós?;STV;N/A;N/A;N/A;Sábado e Domingo (15h30) - Concurso / Cultura geral
+Programação;Sabadar;STV;N/A;N/A;N/A;Sábado (17h00) - Entretenimento
+Programação;No Sofá do Xavier;STV;N/A;N/A;N/A;Sábado (22h00) - Talk show
+Programação;Vida Plena;STV;N/A;N/A;N/A;Domingo (10h00) - Bem-estar e reflexão
+Programação;Mais Mulher;STV;N/A;N/A;N/A;Domingo (12h00) - Temas femininos e sociedade
+Programação;Noites Vivas;STV;N/A;N/A;N/A;Domingo (22h00) - Música e cultura`;
+
+    const RAW_TVM_SUCESSO_CSV = `Emissora;Categoria;Elemento_ou_Plataforma;Canal_ou_Conta;Seguidores_ou_Inscritos;Media_Visualizacoes_por_Post;Visualizacoes_Totais_Canal;Horario_ou_Observacoes
+TVM;Redes Sociais;YouTube;Televisão de Moçambique - TVM (@tvm.mocambique);115000;1600 a 3700 (transmissões principais);16015951 (7.023 vídeos);Canal público de Moçambique; dados da página oficial do YouTube
+TVM;Redes Sociais;Facebook;TVM - Televisão de Moçambique;N/D;N/D;N/D;Página oficial ativa com transmissões e notícias
+TVM;Redes Sociais;Instagram;TVM (@tvm.mocambique);N/D;N/D;N/D;Conta oficial ativa
+TVM;Redes Sociais;TikTok;TVM Moçambique;N/D;N/D;N/D;Conta oficial ativa
+TVM;Programação;Bom Dia Moçambique;TVM;N/A;N/A;N/A;Segunda a Sexta (06h00) - Informativo matinal
+TVM;Programação;Oásis da Saúde;TVM;N/A;N/A;N/A;Segunda a Domingo (05h45/06h00) - Saúde e bem-estar
+TVM;Programação;Roda Viva;TVM;N/A;N/A;N/A;Segunda a Quarta e Sábado (08h00) - Atualidade e sociedade
+TVM;Programação;Primeira Página;TVM;N/A;N/A;N/A;Segunda a Sexta (09h00) - Revista de imprensa e debate
+TVM;Programação;Telenovela: O Amor Não Tem Receita;TVM;N/A;N/A;N/A;Segunda a Sexta (12h00 e 21h30) - Ficção
+TVM;Programação;Jornal da Tarde;TVM;N/A;N/A;N/A;Todos os dias (13h00) - Informativo
+TVM;Programação;No Chat Com Sheyla Ibraimo;TVM;N/A;N/A;N/A;Terça e Quinta (14h00) - Entretenimento / Talk show
+TVM;Programação;Sem Tabus;TVM;N/A;N/A;N/A;Quarta e Sexta (14h00) - Debate social
+TVM;Programação;Adrenalina Total;TVM;N/A;N/A;N/A;Segunda a Sexta (16h00) - Desporto e ação
+TVM;Programação;Info Bantu;TVM;N/A;N/A;N/A;Segunda a Sexta (18h00) - Informação em línguas nacionais
+TVM;Programação;Telejornal;TVM;N/A;N/A;N/A;Todos os dias (20h00) - Principal bloco informativo
+TVM;Programação;Factos e Análise;TVM;N/A;N/A;N/A;Segunda a Sexta (21h00) - Comentário e análise política
+TVM;Programação;Tribuna Desportiva;TVM;N/A;N/A;N/A;Segunda-feira (22h30) - Debate desportivo
+TVM;Programação;Janela Económica;TVM;N/A;N/A;N/A;Quarta-feira (22h30) - Economia e negócios
+TVM;Programação;Top Fresh;TVM;N/A;N/A;N/A;Domingo (16h30 e 22h00) - Música e entretenimento
+TV Sucesso;Redes Sociais;YouTube;TV Sucessomoz (@TVSucessomoz);570000;5900 a 49000 (transmissões diárias);104422075 (9.482 vídeos);Canal privado; dados do YouTube e vidIQ (nov/2026)
+TV Sucesso;Redes Sociais;Instagram;TV Sucesso (@tvsucessomoz);290300;N/D;N/D;Dados de seguidores via ranking StarNgage
+TV Sucesso;Redes Sociais;Facebook;TV Sucesso Moçambique;N/D;N/D;N/D;Página oficial ativa com forte alcance em diretos
+TV Sucesso;Redes Sociais;TikTok;TV Sucesso (@tvsucessomoz);N/D;N/D;N/D;Conta oficial ativa
+TV Sucesso;Programação;Expresso da Manhã;TV Sucesso;N/A;N/A;N/A;Manhãs - Informativo matinal
+TV Sucesso;Programação;6 às 9;TV Sucesso;N/A;N/A;N/A;Segunda a Sábado (06h00 às 09h00) - Magazine matinal / atualidade
+TV Sucesso;Programação;Jornal da 1 (1 PM News);TV Sucesso;N/A;N/A;N/A;Diário (13h00) - Informativo da tarde
+TV Sucesso;Programação;Casos do Dia;TV Sucesso;N/A;N/A;N/A;Tardes (Segunda a Sábado) - Atualidade social e casos comunitários
+TV Sucesso;Programação;Jornal Principal;TV Sucesso;N/A;N/A;N/A;Noite - Principal bloco informativo
+TV Sucesso;Programação;De Frente com o Povo;TV Sucesso;N/A;N/A;N/A;Debate e interação com o público
+TV Sucesso;Programação;Resenha Semanal;TV Sucesso;N/A;N/A;N/A;Fim de semana - Resumo dos acontecimentos da semana
+TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entretenimento e música nacional`;
+
+    function parseSemicolonCSV(text, defaultBroadcaster) {
+      const lines = text.trim().split(/\r?\n/);
+      const headers = lines[0].split(";");
+      return lines.slice(1).map((line) => {
+        const cols = line.split(";");
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = cols[i] ?? ""; });
+        if (cols.length > headers.length) {
+          obj[headers[headers.length - 1]] = cols.slice(headers.length - 1).join("; ");
+        }
+        if (defaultBroadcaster) obj.Emissora = defaultBroadcaster;
+        return obj;
+      });
+    }
+
+    const STV_DATA = parseSemicolonCSV(RAW_STV_CSV, "STV");
+    const TVM_SUCESSO_DATA = parseSemicolonCSV(RAW_TVM_SUCESSO_CSV, null);
+    const ALL_DATA = [...STV_DATA, ...TVM_SUCESSO_DATA];
+
+    // Tooltip helpers
+    const tooltip = document.getElementById("chart-tooltip");
+    function showTooltip(evt, title, val, sub) {
+      tooltip.innerHTML = `<div class="tt-title">${title}</div><div class="tt-val">${val}</div>${sub ? `<div class="tt-sub">${sub}</div>` : ""}`;
+      tooltip.style.display = "block";
+      moveTooltip(evt);
+    }
+    function moveTooltip(evt) {
+      const pad = 14;
+      let x = evt.clientX + pad;
+      let y = evt.clientY + pad;
+      if (x + 280 > window.innerWidth) x = evt.clientX - 280 - pad;
+      if (y + 110 > window.innerHeight) y = evt.clientY - 100;
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    }
+    function hideTooltip() { tooltip.style.display = "none"; }
+
+    // Interactive Horizontal SVG Bar Chart
+    function renderInteractiveBarChart(containerId, items) {
+      const container = document.getElementById(containerId);
+      const maxVal = Math.max(...items.map((i) => i.value), 1);
+      const rowH = 44;
+      const labelW = 190;
+      const chartW = 520;
+      const rightPad = 100;
+      const svgW = labelW + chartW + rightPad;
+      const svgH = items.length * rowH + 16;
+
+      let svg = `<svg class="interactive-svg" viewBox="0 0 ${svgW} ${svgH}">`;
+      items.forEach((item, idx) => {
+        const y = idx * rowH + 10;
+        const barW = Math.max(4, (item.value / maxVal) * chartW);
+        svg += `
+          <text x="${labelW - 12}" y="${y + 18}" text-anchor="end" fill="var(--svg-label)" font-size="12.5" font-weight="600">${item.label}</text>
+          <rect x="${labelW}" y="${y + 4}" width="${chartW}" height="22" rx="6" fill="var(--svg-track)" />
+          <rect class="svg-bar" data-idx="${idx}" x="${labelW}" y="${y + 4}" width="${barW}" height="22" rx="6" fill="${item.color}" />
+          <text x="${labelW + barW + 10}" y="${y + 19}" fill="var(--svg-val)" font-size="12" font-weight="600">${item.display}</text>
+        `;
+      });
+      svg += `</svg>`;
+      container.innerHTML = svg;
+
+      container.querySelectorAll(".svg-bar").forEach((rect) => {
+        const item = items[Number(rect.dataset.idx)];
+        rect.addEventListener("mouseenter", (e) => showTooltip(e, item.label, item.display, item.note || ""));
+        rect.addEventListener("mousemove", moveTooltip);
+        rect.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    function classifyGenre(obs) {
+      const s = obs.toLowerCase();
+      if (s.includes("informativo") || s.includes("informação")) return "Informativo";
+      if (s.includes("telenovela") || s.includes("ficção")) return "Ficção / Telenovela";
+      if (s.includes("debate") || s.includes("opinião") || s.includes("entrevista") || s.includes("análise")) return "Debate / Opinião";
+      if (s.includes("entretenimento") || s.includes("talk show") || s.includes("música")) return "Entretenimento";
+      return "Temáticos / Cultura / Infantil";
+    }
+
+    function genreClass(genre) {
+      switch (genre) {
+        case "Informativo": return "cat-info";
+        case "Entretenimento": return "cat-ent";
+        case "Debate / Opinião": return "cat-deb";
+        case "Ficção / Telenovela": return "cat-fic";
+        default: return "cat-other";
+      }
+    }
+
+    function genreBadge(genre) {
+      const map = {
+        "Informativo": "badge-blue",
+        "Entretenimento": "badge-red",
+        "Debate / Opinião": "badge-amber",
+        "Ficção / Telenovela": "badge-purple",
+        "Temáticos / Cultura / Infantil": "badge-emerald"
+      };
+      return `<span class="badge ${map[genre] || "badge-slate"}">${genre}</span>`;
+    }
+
+    function broadcasterBadge(emissora) {
+      const logo = LOGOS[emissora];
+      const cls = emissora === "STV" ? "badge-red" : emissora === "TVM" ? "badge-blue" : "badge-emerald";
+      return `<span class="badge ${cls}"><img src="${logo}" alt="${emissora}" class="logo-sm" style="width:16px;height:16px;border-radius:4px;" /> ${emissora}</span>`;
+    }
+
+    // Tabs
+    function activateTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+    });
+
+    // Broadcaster Summary Cards -> jump to Individual Tab
+    document.querySelectorAll(".broadcaster-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const ch = card.dataset.jump;
+        activateTab("individual");
+        document.querySelectorAll(".ch-btn").forEach((b) => b.classList.toggle("active", b.dataset.ch === ch));
+        renderIndividualChannel(ch);
+      });
+    });
+
+    // Comparison Charts
+    const COMP_YT_DATASETS = {
+      subs: [
+        { label: "TV Sucesso", value: 570000, display: "570.000", color: "#10b981", note: "@TVSucessomoz • Líder em inscritos" },
+        { label: "TVM", value: 115000, display: "115.000", color: "#3b82f6", note: "@tvm.mocambique • Canal público" },
+        { label: "STV Principal", value: 88500, display: "88.500", color: "#ef4444", note: "@soicotelevisao • Entretenimento" },
+        { label: "STV Notícias", value: 72300, display: "72.300", color: "#f59e0b", note: "@STVNotícias • Informativo" }
+      ],
+      avgViews: [
+        { label: "TV Sucesso", value: 27450, display: "~27.450", color: "#10b981", note: "Faixa: 5.900 a 49.000 views/post" },
+        { label: "STV Notícias", value: 14000, display: "~14.000", color: "#f59e0b", note: "Faixa: ~12.000 a 16.000 views/post" },
+        { label: "TVM", value: 2650, display: "~2.650", color: "#3b82f6", note: "Faixa: 1.600 a 3.700 views/post" },
+        { label: "STV Principal", value: 1075, display: "~1.075", color: "#ef4444", note: "Faixa: ~650 a 1.500 views/post" }
+      ],
+      videos: [
+        { label: "TV Sucesso", value: 9482, display: "9.482", color: "#10b981", note: "104.422.075 visualizações totais" },
+        { label: "TVM", value: 7023, display: "7.023", color: "#3b82f6", note: "16.015.951 visualizações totais" },
+        { label: "STV Notícias", value: 2200, display: "2.200+", color: "#f59e0b", note: "Visualizações totais: N/D" },
+        { label: "STV Principal", value: 610, display: "610", color: "#ef4444", note: "Visualizações totais: N/D" }
+      ]
+    };
+
+    renderInteractiveBarChart("comp-yt-chart", COMP_YT_DATASETS.subs);
+    document.querySelectorAll("#comp-yt-controls .mini-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#comp-yt-controls .mini-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderInteractiveBarChart("comp-yt-chart", COMP_YT_DATASETS[btn.dataset.metric]);
+      });
+    });
+
+    renderInteractiveBarChart("comp-prog-chart", [
+      { label: "STV (Total)", value: 25, display: "25 programas", color: "#ef4444", note: "21 exclusivos STV • 4 STV / STV Notícias" },
+      { label: "TVM (Total)", value: 15, display: "15 programas", color: "#3b82f6", note: "Grelha de 05h45 às 22h30" },
+      { label: "TV Sucesso (Total)", value: 8, display: "8 programas", color: "#10b981", note: "Foco em atualidade social e comunitária" }
+    ]);
+
+    // Individual Channel View
+    const CHANNEL_PROFILES = {
+      "STV": {
+        title: "STV — SOICO Televisão",
+        subtitle: "30 registos (5 plataformas digitais • 25 programas)",
+        kpis: [
+          { label: "Inscritos YouTube (Soma)", value: "160.800", sub: "88.500 Principal + 72.300 Notícias", color: "var(--accent)" },
+          { label: "Vídeos Publicados (YouTube)", value: "2.810+", sub: "610 Principal • 2.200+ Notícias", color: "var(--blue)" },
+          { label: "Plataformas Digitais", value: "5", sub: "2 YouTube, Facebook, Instagram, TikTok", color: "var(--emerald)" },
+          { label: "Programas de TV", value: "25", sub: "21 STV • 4 STV / STV Notícias", color: "var(--amber)" }
+        ],
+        digitalTitle: "STV no YouTube: Principal vs. Notícias",
+        digitalDesc: "Passe o rato sobre as barras para ver detalhes",
+        digitalBars: [
+          { label: "STV Principal (Inscritos)", value: 88500, display: "88.500", color: "#ef4444", note: "55,0% do total STV" },
+          { label: "STV Notícias (Inscritos)", value: 72300, display: "72.300", color: "#3b82f6", note: "45,0% do total STV" },
+          { label: "STV Notícias (Média/Post)", value: 14000, display: "~14.000", color: "#f59e0b", note: "Faixa: ~12.000 a 16.000" },
+          { label: "STV Principal (Média/Post)", value: 1075, display: "~1.075", color: "#a855f7", note: "Faixa: ~650 a 1.500" }
+        ]
+      },
+      "TVM": {
+        title: "TVM — Televisão de Moçambique",
+        subtitle: "Canal público • 19 registos (4 plataformas digitais • 15 programas)",
+        kpis: [
+          { label: "Inscritos YouTube", value: "115.000", sub: "@tvm.mocambique", color: "var(--blue)" },
+          { label: "Visualizações Totais (YT)", value: "16,0M", sub: "16.015.951 views em 7.023 vídeos", color: "var(--cyan)" },
+          { label: "Média Views/Post (YT)", value: "1.600–3.700", sub: "Transmissões principais (~2.280 média hist.)", color: "var(--emerald)" },
+          { label: "Programas de TV", value: "15", sub: "Grelha de 05h45 às 22h30", color: "var(--amber)" }
+        ],
+        digitalTitle: "Indicadores Digitais — TVM",
+        digitalDesc: "Passe o rato sobre as barras para ver detalhes",
+        digitalBars: [
+          { label: "Inscritos YouTube", value: 115000, display: "115.000", color: "#3b82f6", note: "@tvm.mocambique" },
+          { label: "Vídeos Publicados", value: 7023, display: "7.023", color: "#06b6d4", note: "16.015.951 visualizações totais" },
+          { label: "Média Views/Post", value: 2650, display: "~2.650", color: "#10b981", note: "Faixa: 1.600 a 3.700" }
+        ]
+      },
+      "TV Sucesso": {
+        title: "TV Sucesso Moçambique",
+        subtitle: "Canal privado • 12 registos (4 plataformas digitais • 8 programas)",
+        kpis: [
+          { label: "Inscritos YouTube", value: "570.000", sub: "@TVSucessomoz", color: "var(--emerald)" },
+          { label: "Visualizações Totais (YT)", value: "104,4M", sub: "104.422.075 views em 9.482 vídeos", color: "var(--cyan)" },
+          { label: "Seguidores Instagram", value: "290.300", sub: "@tvsucessomoz (StarNgage)", color: "var(--purple)" },
+          { label: "Programas de TV", value: "8", sub: "Foco em atualidade social e comunitária", color: "var(--amber)" }
+        ],
+        digitalTitle: "Indicadores Digitais — TV Sucesso",
+        digitalDesc: "Passe o rato sobre as barras para ver detalhes",
+        digitalBars: [
+          { label: "Inscritos YouTube", value: 570000, display: "570.000", color: "#10b981", note: "@TVSucessomoz" },
+          { label: "Seguidores Instagram", value: 290300, display: "290.300", color: "#a855f7", note: "Ranking StarNgage" },
+          { label: "Média Views/Post YT", value: 27450, display: "~27.450", color: "#06b6d4", note: "Faixa: 5.900 a 49.000" }
+        ]
+      }
+    };
+
+    const genreColorsHex = {
+      "Entretenimento": "#ef4444",
+      "Temáticos / Cultura / Infantil": "#10b981",
+      "Debate / Opinião": "#f59e0b",
+      "Informativo": "#3b82f6",
+      "Ficção / Telenovela": "#a855f7"
+    };
+
+    function renderIndividualChannel(channel) {
+      const profile = CHANNEL_PROFILES[channel];
+      const rows = ALL_DATA.filter((d) => d.Emissora === channel);
+      const socials = rows.filter((d) => d.Categoria === "Redes Sociais");
+      const progs = rows.filter((d) => d.Categoria === "Programação");
+
+      document.getElementById("ind-hero-logo").src = LOGOS[channel];
+      document.getElementById("ind-hero-logo").alt = `Logo ${channel}`;
+      document.getElementById("ind-hero-title").textContent = profile.title;
+      document.getElementById("ind-subtitle").textContent = profile.subtitle;
+
+      document.getElementById("ind-kpis").innerHTML = profile.kpis.map((k) => `
+        <div class="kpi-card" style="--kpi-color: ${k.color};">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("ind-digital-title").textContent = profile.digitalTitle;
+      document.getElementById("ind-digital-desc").textContent = profile.digitalDesc;
+      renderInteractiveBarChart("ind-digital-chart", profile.digitalBars);
+
+      const gCounts = {};
+      progs.forEach((p) => {
+        const g = classifyGenre(p.Horario_ou_Observacoes);
+        gCounts[g] = (gCounts[g] || 0) + 1;
+      });
+      document.getElementById("ind-genre-desc").textContent = `Classificação dos ${progs.length} programas de ${channel}`;
+      document.getElementById("ind-genre-badge").textContent = `${progs.length} Programas`;
+      const genreItems = Object.entries(gCounts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([genre, count]) => ({
+          label: genre,
+          value: count,
+          display: `${count} (${((count / progs.length) * 100).toFixed(0)}%)`,
+          color: genreColorsHex[genre] || "#06b6d4",
+          note: `${channel} • ${count} de ${progs.length} programas`
+        }));
+      renderInteractiveBarChart("ind-genre-chart", genreItems);
+
+      document.getElementById("ind-social-cards").innerHTML = socials.map((s) => {
+        const followers = /^\d+$/.test(s.Seguidores_ou_Inscritos)
+          ? Number(s.Seguidores_ou_Inscritos).toLocaleString("pt-PT") + (s.Elemento_ou_Plataforma.includes("YouTube") ? " inscritos" : " seguidores")
+          : s.Seguidores_ou_Inscritos;
+        return `
+          <div class="social-card">
+            <div class="social-top">
+              <span class="social-name">${s.Elemento_ou_Plataforma}</span>
+              ${broadcasterBadge(channel)}
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">${s.Canal_ou_Conta}</div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: var(--text);">${followers}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">
+              <strong>Média views/post:</strong> ${s.Media_Visualizacoes_por_Post}<br/>
+              <strong>Totais / Vídeos:</strong> ${s.Visualizacoes_Totais_Canal}
+            </div>
+            <div style="font-size: 0.82rem; color: var(--social-desc); border-top: 1px solid var(--border); padding-top: 8px; margin-top: auto;">
+              ${s.Horario_ou_Observacoes}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("ind-programs-tbody").innerHTML = progs.map((p) => {
+        const g = classifyGenre(p.Horario_ou_Observacoes);
+        return `
+          <tr>
+            <td><strong>${p.Elemento_ou_Plataforma}</strong></td>
+            <td>${p.Canal_ou_Conta}</td>
+            <td>${genreBadge(g)}</td>
+            <td>${p.Horario_ou_Observacoes}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".ch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderIndividualChannel(btn.dataset.ch);
+      });
+    });
+    renderIndividualChannel("STV");
+
+    // Weekly Schedule Matrix
+    const DAYS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+
+    function parseScheduleEntries(obs) {
+      const timeMatches = [...obs.matchAll(/(\d{2}h\d{2})/g)].map((m) => m[1]);
+      if (timeMatches.length === 0) return [];
+      const prefix = obs.split("(")[0].toLowerCase();
+      const matchedDays = [];
+
+      if (prefix.includes("todos os dias") || prefix.includes("diário") || prefix.includes("segunda a domingo")) {
+        matchedDays.push(...DAYS);
+      } else {
+        if (prefix.includes("segunda a sábado")) {
+          matchedDays.push("Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado");
+        } else if (prefix.includes("segunda a sexta")) {
+          matchedDays.push("Segunda", "Terça", "Quarta", "Quinta", "Sexta");
+        } else if (prefix.includes("segunda a quinta")) {
+          matchedDays.push("Segunda", "Terça", "Quarta", "Quinta");
+        } else if (prefix.includes("segunda a quarta")) {
+          matchedDays.push("Segunda", "Terça", "Quarta");
+        }
+        DAYS.forEach((d) => {
+          if (prefix.includes(d.toLowerCase()) && !matchedDays.includes(d)) {
+            matchedDays.push(d);
+          }
+        });
+      }
+
+      const times = obs.includes("às") ? [timeMatches[0]] : [...new Set(timeMatches)];
+      const cleanTimes = obs.includes("/") ? [timeMatches[0]] : times;
+
+      return cleanTimes.map((t) => ({ time: t, days: matchedDays }));
+    }
+
+    function renderSchedule() {
+      const bFilter = document.getElementById("sched-broadcaster").value;
+      const genFilter = document.getElementById("sched-genre").value;
+      const allPrograms = ALL_DATA.filter((d) => d.Categoria === "Programação");
+
+      const slots = {};
+      const unscheduled = [];
+
+      allPrograms.forEach((p) => {
+        if (bFilter !== "all" && p.Emissora !== bFilter) return;
+        const genre = classifyGenre(p.Horario_ou_Observacoes);
+        if (genFilter !== "all" && genre !== genFilter) return;
+
+        const entries = parseScheduleEntries(p.Horario_ou_Observacoes);
+        if (entries.length === 0) {
+          unscheduled.push(p);
+          return;
+        }
+
+        entries.forEach(({ time, days }) => {
+          if (!slots[time]) slots[time] = {};
+          days.forEach((d) => {
+            if (!slots[time][d]) slots[time][d] = [];
+            slots[time][d].push({ ...p, genre });
+          });
+        });
+      });
+
+      const times = Object.keys(slots).sort();
+      const table = document.getElementById("schedule-table");
+      let html = `<thead><tr><th>Hora</th>${DAYS.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>`;
+
+      if (times.length === 0) {
+        html += `<tr><td colspan="8" style="text-align:center; padding: 28px; color: var(--text-muted);">Nenhum programa encontrado para os filtros selecionados.</td></tr>`;
+      } else {
+        times.forEach((t) => {
+          html += `<tr><td class="time-col">${t}</td>`;
+          DAYS.forEach((d) => {
+            const list = slots[t][d] || [];
+            const cell = list.map((item) => `
+              <div class="prog-chip ${genreClass(item.genre)}">
+                <span class="prog-title">${item.Elemento_ou_Plataforma}</span>
+                <span class="prog-meta">${item.Emissora}${item.Canal_ou_Conta !== item.Emissora ? " • " + item.Canal_ou_Conta : ""}</span>
+              </div>
+            `).join("");
+            html += `<td>${cell}</td>`;
+          });
+          html += `</tr>`;
+        });
+      }
+
+      html += `</tbody>`;
+      table.innerHTML = html;
+
+      const notesEl = document.getElementById("schedule-notes");
+      if (unscheduled.length === 0) {
+        notesEl.style.display = "none";
+      } else {
+        notesEl.style.display = "block";
+        notesEl.innerHTML = `<strong>Programas sem hora exata especificada no CSV (${unscheduled.length}):</strong><br/>` +
+          unscheduled.map((u) => `• <strong>${u.Emissora}</strong> — <em>${u.Elemento_ou_Plataforma}</em>: ${u.Horario_ou_Observacoes}`).join("<br/>");
+      }
+    }
+
+    document.getElementById("sched-broadcaster").addEventListener("change", renderSchedule);
+    document.getElementById("sched-genre").addEventListener("change", renderSchedule);
+    renderSchedule();
+
+    // Full CSV Table
+    function getFilteredData() {
+      const q = document.getElementById("table-search").value.trim().toLowerCase();
+      const b = document.getElementById("table-broadcaster").value;
+      const cat = document.getElementById("table-category").value;
+
+      return ALL_DATA.filter((row) => {
+        if (b !== "all" && row.Emissora !== b) return false;
+        if (cat !== "all" && row.Categoria !== cat) return false;
+        if (!q) return true;
+        return Object.values(row).some((v) => v.toLowerCase().includes(q));
+      });
+    }
+
+    function renderTable() {
+      const rows = getFilteredData();
+      const tbody = document.getElementById("data-tbody");
+      tbody.innerHTML = rows.map((r) => {
+        const catBadge = r.Categoria === "Redes Sociais"
+          ? `<span class="badge badge-cyan">${r.Categoria}</span>`
+          : `<span class="badge badge-amber">${r.Categoria}</span>`;
+        const followers = /^\d+$/.test(r.Seguidores_ou_Inscritos)
+          ? Number(r.Seguidores_ou_Inscritos).toLocaleString("pt-PT")
+          : r.Seguidores_ou_Inscritos;
+        return `
+          <tr>
+            <td>${broadcasterBadge(r.Emissora)}</td>
+            <td>${catBadge}</td>
+            <td><strong>${r.Elemento_ou_Plataforma}</strong></td>
+            <td>${r.Canal_ou_Conta}</td>
+            <td>${followers}</td>
+            <td>${r.Media_Visualizacoes_por_Post}</td>
+            <td>${r.Visualizacoes_Totais_Canal}</td>
+            <td>${r.Horario_ou_Observacoes}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("table-count").textContent =
+        `A mostrar ${rows.length} de ${ALL_DATA.length} registos (stv_dados.csv + tvm_e_tv_sucesso_dados.csv)`;
+    }
+
+    document.getElementById("table-search").addEventListener("input", renderTable);
+    document.getElementById("table-broadcaster").addEventListener("change", renderTable);
+    document.getElementById("table-category").addEventListener("change", renderTable);
+
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const rows = getFilteredData();
+      const headers = ["Emissora", "Categoria", "Elemento_ou_Plataforma", "Canal_ou_Conta", "Seguidores_ou_Inscritos", "Media_Visualizacoes_por_Post", "Visualizacoes_Totais_Canal", "Horario_ou_Observacoes"];
+      const csv = [headers.join(";"), ...rows.map((r) => headers.map((h) => r[h]).join(";"))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "emissoras_mz_filtrado.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
