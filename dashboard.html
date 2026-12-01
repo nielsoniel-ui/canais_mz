@@ -464,6 +464,16 @@
 
     .th-channel { display: flex; align-items: center; gap: 8px; }
 
+    a.social-link {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    a.social-link:hover { text-decoration: underline; }
+
     .note-banner {
       margin-top: 16px;
       padding: 14px 16px;
@@ -632,16 +642,36 @@
               <td>Canal privado</td>
             </tr>
             <tr>
+              <td><strong>YouTube</strong></td>
+              <td>
+                <a class="social-link" href="https://www.youtube.com/@soicotelevisao" target="_blank" rel="noopener noreferrer">@soicotelevisao ↗</a><br/>
+                <a class="social-link" href="https://www.youtube.com/@STVNot%C3%ADcias" target="_blank" rel="noopener noreferrer">@STVNotícias ↗</a>
+              </td>
+              <td><a class="social-link" href="https://www.youtube.com/@tvm.mocambique" target="_blank" rel="noopener noreferrer">@tvm.mocambique ↗</a></td>
+              <td><a class="social-link" href="https://www.youtube.com/@TVSucessomoz" target="_blank" rel="noopener noreferrer">@TVSucessomoz ↗</a></td>
+            </tr>
+            <tr>
               <td><strong>Instagram</strong></td>
-              <td>Conta ativa (N/D)</td>
-              <td>Conta ativa (N/D)</td>
-              <td><strong>290.300 seguidores</strong> (StarNgage)</td>
+              <td><a class="social-link" href="https://www.instagram.com/explore/search/keyword/?q=STV%20Mocambique" target="_blank" rel="noopener noreferrer">Conta ativa (N/D) ↗</a></td>
+              <td><a class="social-link" href="https://www.instagram.com/tvm.mocambique/" target="_blank" rel="noopener noreferrer">@tvm.mocambique ↗</a> (N/D)</td>
+              <td><a class="social-link" href="https://www.instagram.com/tvsucessomoz/" target="_blank" rel="noopener noreferrer"><strong>290.300 seguidores</strong> (@tvsucessomoz) ↗</a></td>
             </tr>
             <tr>
               <td><strong>Facebook &amp; TikTok</strong></td>
-              <td>Ativos (FB como principal alcance)</td>
-              <td>Ativos (transmissões e notícias)</td>
-              <td>Ativos (forte alcance em diretos no FB)</td>
+              <td>
+                <a class="social-link" href="https://www.facebook.com/search/top?q=STV%20Mo%C3%A7ambique" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
+                <a class="social-link" href="https://www.tiktok.com/search?q=STV%20Mocambique" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+                <span style="color: var(--text-muted);">(FB principal alcance)</span>
+              </td>
+              <td>
+                <a class="social-link" href="https://www.facebook.com/search/top?q=TVM%20Televis%C3%A3o%20de%20Mo%C3%A7ambique" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
+                <a class="social-link" href="https://www.tiktok.com/search?q=TVM%20Mocambique" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+                <span style="color: var(--text-muted);">(transmissões/notícias)</span>
+              </td>
+              <td>
+                <a class="social-link" href="https://www.facebook.com/search/top?q=TV%20Sucesso%20Mo%C3%A7ambique" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
+                <a class="social-link" href="https://www.tiktok.com/@tvsucessomoz" target="_blank" rel="noopener noreferrer">TikTok (@tvsucessomoz) ↗</a>
+              </td>
             </tr>
             <tr>
               <td><strong>Programas no CSV</strong></td>
@@ -825,6 +855,32 @@
       "TVM": "assets/logo_tvm.jpg",
       "TV Sucesso": "assets/logo_tv_sucesso.jpg"
     };
+
+    function getSocialUrl(row) {
+      if (row.Categoria !== "Redes Sociais") return null;
+      const e = row.Emissora;
+      const p = row.Elemento_ou_Plataforma;
+      if (e === "STV") {
+        if (p.includes("Principal")) return "https://www.youtube.com/@soicotelevisao";
+        if (p.includes("Informativo")) return "https://www.youtube.com/@STVNot%C3%ADcias";
+        if (p === "Facebook") return "https://www.facebook.com/search/top?q=STV%20Mo%C3%A7ambique";
+        if (p === "Instagram") return "https://www.instagram.com/explore/search/keyword/?q=STV%20Mocambique";
+        if (p === "TikTok") return "https://www.tiktok.com/search?q=STV%20Mocambique";
+      }
+      if (e === "TVM") {
+        if (p === "YouTube") return "https://www.youtube.com/@tvm.mocambique";
+        if (p === "Instagram") return "https://www.instagram.com/tvm.mocambique/";
+        if (p === "Facebook") return "https://www.facebook.com/search/top?q=TVM%20Televis%C3%A3o%20de%20Mo%C3%A7ambique";
+        if (p === "TikTok") return "https://www.tiktok.com/search?q=TVM%20Mocambique";
+      }
+      if (e === "TV Sucesso") {
+        if (p === "YouTube") return "https://www.youtube.com/@TVSucessomoz";
+        if (p === "Instagram") return "https://www.instagram.com/tvsucessomoz/";
+        if (p === "TikTok") return "https://www.tiktok.com/@tvsucessomoz";
+        if (p === "Facebook") return "https://www.facebook.com/search/top?q=TV%20Sucesso%20Mo%C3%A7ambique";
+      }
+      return null;
+    }
 
     const RAW_STV_CSV = `Categoria;Elemento_ou_Plataforma;Canal_ou_Conta;Seguidores_ou_Inscritos;Media_Visualizacoes_por_Post;Visualizacoes_Totais_Canal;Horario_ou_Observacoes
 Redes Sociais;YouTube (Canal Principal);STV | SOICO Televisão (@soicotelevisao);88500;~650 a 1500;N/D (610 vídeos publicados);Focado em entretenimento, lifestyle, programas e talentos
@@ -1163,13 +1219,17 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
         const followers = /^\d+$/.test(s.Seguidores_ou_Inscritos)
           ? Number(s.Seguidores_ou_Inscritos).toLocaleString("pt-PT") + (s.Elemento_ou_Plataforma.includes("YouTube") ? " inscritos" : " seguidores")
           : s.Seguidores_ou_Inscritos;
+        const url = getSocialUrl(s);
+        const accountHtml = url
+          ? `<a class="social-link" href="${url}" target="_blank" rel="noopener noreferrer">${s.Canal_ou_Conta} ↗</a>`
+          : s.Canal_ou_Conta;
         return `
           <div class="social-card">
             <div class="social-top">
               <span class="social-name">${s.Elemento_ou_Plataforma}</span>
               ${broadcasterBadge(channel)}
             </div>
-            <div style="font-size: 0.85rem; color: var(--text-muted);">${s.Canal_ou_Conta}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">${accountHtml}</div>
             <div style="font-size: 0.95rem; font-weight: 700; color: var(--text);">${followers}</div>
             <div style="font-size: 0.8rem; color: var(--text-muted);">
               <strong>Média views/post:</strong> ${s.Media_Visualizacoes_por_Post}<br/>
@@ -1330,12 +1390,16 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
         const followers = /^\d+$/.test(r.Seguidores_ou_Inscritos)
           ? Number(r.Seguidores_ou_Inscritos).toLocaleString("pt-PT")
           : r.Seguidores_ou_Inscritos;
+        const url = getSocialUrl(r);
+        const canalHtml = url
+          ? `<a class="social-link" href="${url}" target="_blank" rel="noopener noreferrer">${r.Canal_ou_Conta} ↗</a>`
+          : r.Canal_ou_Conta;
         return `
           <tr>
             <td>${broadcasterBadge(r.Emissora)}</td>
             <td>${catBadge}</td>
             <td><strong>${r.Elemento_ou_Plataforma}</strong></td>
-            <td>${r.Canal_ou_Conta}</td>
+            <td>${canalHtml}</td>
             <td>${followers}</td>
             <td>${r.Media_Visualizacoes_por_Post}</td>
             <td>${r.Visualizacoes_Totais_Canal}</td>
