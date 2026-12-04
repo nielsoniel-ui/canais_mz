@@ -284,6 +284,8 @@
     .ch-btn.active[data-ch="STV"] { background: var(--accent); border-color: var(--accent); color: #fff; }
     .ch-btn.active[data-ch="TVM"] { background: var(--blue); border-color: var(--blue); color: #fff; }
     .ch-btn.active[data-ch="TV Sucesso"] { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .ch-btn.active[data-ch="Gungu TV"] { background: #f97316; border-color: #f97316; color: #fff; }
+    .ch-btn.active[data-ch="Mega TV"] { background: #ec4899; border-color: #ec4899; color: #fff; }
 
     /* KPI Grid */
     .kpi-grid {
@@ -524,15 +526,17 @@
           <img src="assets/logo_stv.jpg" alt="STV" class="logo-avatar" />
           <img src="assets/logo_tvm.jpg" alt="TVM" class="logo-avatar" />
           <img src="assets/logo_tv_sucesso.jpg" alt="TV Sucesso" class="logo-avatar" />
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f97316'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>GT</text></svg>" alt="Gungu TV" class="logo-avatar" />
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ec4899'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>MT</text></svg>" alt="Mega TV" class="logo-avatar" />
         </div>
         <div>
-          <h1>Dashboard Televisivo MZ — STV, TVM &amp; TV Sucesso</h1>
+          <h1>Dashboard Televisivo MZ — STV, TVM, TV Sucesso, Gungu TV &amp; Mega TV</h1>
           <div class="subtitle">Comparação entre emissoras, análise individual, grelha semanal e base de dados completa</div>
         </div>
       </div>
       <div class="header-meta">
-        <span class="pill">Fontes: <strong>stv_dados.csv</strong> &amp; <strong>tvm_e_tv_sucesso_dados.csv</strong></span>
-        <span class="pill">Registos: <strong>61</strong></span>
+        <span class="pill">Fontes: <strong>3 CSVs</strong> (STV, TVM/Sucesso, Gungu/Mega)</span>
+        <span class="pill">Registos: <strong>77</strong></span>
         <button id="theme-toggle" class="btn" type="button" aria-label="Alternar tema">☀️ Tema Claro</button>
       </div>
     </header>
@@ -541,7 +545,7 @@
       <button class="tab-btn active" data-tab="comparison">Comparação Geral</button>
       <button class="tab-btn" data-tab="individual">Informação Individual</button>
       <button class="tab-btn" data-tab="schedule">Grelha Semanal de TV</button>
-      <button class="tab-btn" data-tab="table">Base de Dados (61 Registos)</button>
+      <button class="tab-btn" data-tab="table">Base de Dados (77 Registos)</button>
     </div>
 
     <!-- TAB 1: COMPARAÇÃO GERAL -->
@@ -594,6 +598,38 @@
             <div><div class="stat-label">Programas TV</div><div class="stat-val">8 programas</div></div>
           </div>
         </div>
+
+        <div class="broadcaster-card" data-jump="Gungu TV" title="Clique para ver detalhes individuais da Gungu TV">
+          <div class="broadcaster-head">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f97316'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>GT</text></svg>" alt="Logo Gungu TV" class="logo-md" />
+            <div>
+              <div style="font-weight: 700; font-size: 1.05rem;">Gungu TV</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Canal cultural • Companhia Gungu</div>
+            </div>
+          </div>
+          <div class="broadcaster-stats">
+            <div><div class="stat-label">YouTube</div><div class="stat-val">3.390 inscritos</div></div>
+            <div><div class="stat-label">Streaming</div><div class="stat-val">Gunguflix</div></div>
+            <div><div class="stat-label">Programas TV</div><div class="stat-val">4 blocos</div></div>
+            <div><div class="stat-label">Destaque</div><div class="stat-val">Show da Manhã (09h30)</div></div>
+          </div>
+        </div>
+
+        <div class="broadcaster-card" data-jump="Mega TV" title="Clique para ver detalhes individuais da Mega TV">
+          <div class="broadcaster-head">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ec4899'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>MT</text></svg>" alt="Logo Mega TV" class="logo-md" />
+            <div>
+              <div style="font-weight: 700; font-size: 1.05rem;">Mega TV</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Canal comercial • DStv 708 / GOtv 93</div>
+            </div>
+          </div>
+          <div class="broadcaster-stats">
+            <div><div class="stat-label">Emissão</div><div class="stat-val">24h generalista</div></div>
+            <div><div class="stat-label">Fundação</div><div class="stat-val">2021 (Maputo)</div></div>
+            <div><div class="stat-label">Programas TV</div><div class="stat-val">4 blocos</div></div>
+            <div><div class="stat-label">Destaque</div><div class="stat-val">Reality Shows</div></div>
+          </div>
+        </div>
       </div>
 
       <div class="kpi-grid">
@@ -608,14 +644,14 @@
           <div class="kpi-sub">TV Sucesso (104.422.075) vs. TVM (16.015.951)</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--accent);">
-          <div class="kpi-label">Total Inscritos (3 Emissoras)</div>
-          <div class="kpi-value">845.800</div>
-          <div class="kpi-sub">570k Sucesso + 160,8k STV + 115k TVM</div>
+          <div class="kpi-label">Total Inscritos (YouTube)</div>
+          <div class="kpi-value">849.190</div>
+          <div class="kpi-sub">570k Sucesso + 160,8k STV + 115k TVM + 3,4k Gungu</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--amber);">
           <div class="kpi-label">Programas Mapeados</div>
-          <div class="kpi-value">48</div>
-          <div class="kpi-sub">25 STV • 15 TVM • 8 TV Sucesso</div>
+          <div class="kpi-value">56</div>
+          <div class="kpi-sub">25 STV • 15 TVM • 8 Sucesso • 4 Gungu • 4 Mega</div>
         </div>
       </div>
 
@@ -641,7 +677,7 @@
               <div class="card-title">Programas de TV Mapeados por Emissora</div>
               <div class="card-desc">Passe o rato sobre as barras para ver a cobertura de grelha</div>
             </div>
-            <span class="badge badge-amber">48 Programas</span>
+            <span class="badge badge-amber">56 Programas</span>
           </div>
           <div class="svg-chart-wrap" id="comp-prog-chart"></div>
         </div>
@@ -655,6 +691,8 @@
               <th><span class="th-channel"><img src="assets/logo_stv.jpg" alt="STV" class="logo-sm" /> STV</span></th>
               <th><span class="th-channel"><img src="assets/logo_tvm.jpg" alt="TVM" class="logo-sm" /> TVM</span></th>
               <th><span class="th-channel"><img src="assets/logo_tv_sucesso.jpg" alt="TV Sucesso" class="logo-sm" /> TV Sucesso</span></th>
+              <th><span class="th-channel"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f97316'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>GT</text></svg>" alt="Gungu TV" class="logo-sm" /> Gungu TV</span></th>
+              <th><span class="th-channel"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ec4899'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>MT</text></svg>" alt="Mega TV" class="logo-sm" /> Mega TV</span></th>
             </tr>
           </thead>
           <tbody>
@@ -663,6 +701,8 @@
               <td>Canal privado (SOICO Televisão)</td>
               <td>Canal público de Moçambique</td>
               <td>Canal privado</td>
+              <td>Canal cultural (Companhia Gungu)</td>
+              <td>Canal comercial 24h (DStv 708 / GOtv 93)</td>
             </tr>
             <tr>
               <td><strong>YouTube</strong></td>
@@ -672,47 +712,55 @@
               </td>
               <td><a class="social-link" href="https://www.youtube.com/@tvm.mocambique" target="_blank" rel="noopener noreferrer">@tvm.mocambique ↗</a></td>
               <td><a class="social-link" href="https://www.youtube.com/@TVSucessomoz" target="_blank" rel="noopener noreferrer">@TVSucessomoz ↗</a></td>
+              <td><a class="social-link" href="https://www.youtube.com/@gungutelevisao" target="_blank" rel="noopener noreferrer">@gungutelevisao (3,39k) ↗</a></td>
+              <td><a class="social-link" href="https://www.youtube.com/results?search_query=Mega+TV+Mocambique" target="_blank" rel="noopener noreferrer">Mega TV Moçambique (N/D) ↗</a></td>
             </tr>
             <tr>
               <td><strong>Instagram</strong></td>
               <td><a class="social-link" href="https://www.instagram.com/explore/search/keyword/?q=STV%20Mocambique" target="_blank" rel="noopener noreferrer">Conta ativa (N/D) ↗</a></td>
               <td><a class="social-link" href="https://www.instagram.com/tvm.mocambique/" target="_blank" rel="noopener noreferrer">@tvm.mocambique ↗</a> (N/D)</td>
               <td><a class="social-link" href="https://www.instagram.com/tvsucessomoz/" target="_blank" rel="noopener noreferrer"><strong>290.300 seguidores</strong> (@tvsucessomoz) ↗</a></td>
+              <td><a class="social-link" href="https://www.instagram.com/explore/search/keyword/?q=Gungu%20TV%20Mocambique" target="_blank" rel="noopener noreferrer">Companhia Gungu (N/D) ↗</a></td>
+              <td><a class="social-link" href="https://www.instagram.com/explore/search/keyword/?q=Mega%20TV%20Mocambique" target="_blank" rel="noopener noreferrer">Mega TV (N/D) ↗</a></td>
             </tr>
             <tr>
               <td><strong>Facebook &amp; TikTok</strong></td>
               <td>
                 <a class="social-link" href="https://www.facebook.com/search/top?q=STV%20Mo%C3%A7ambique" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
                 <a class="social-link" href="https://www.tiktok.com/search?q=STV%20Mocambique" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-                <span style="color: var(--text-muted);">(FB principal alcance)</span>
               </td>
               <td>
                 <a class="social-link" href="https://www.facebook.com/search/top?q=TVM%20Televis%C3%A3o%20de%20Mo%C3%A7ambique" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
                 <a class="social-link" href="https://www.tiktok.com/search?q=TVM%20Mocambique" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-                <span style="color: var(--text-muted);">(transmissões/notícias)</span>
               </td>
               <td>
                 <a class="social-link" href="https://www.facebook.com/search/top?q=TV%20Sucesso%20Mo%C3%A7ambique" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
                 <a class="social-link" href="https://www.tiktok.com/@tvsucessomoz" target="_blank" rel="noopener noreferrer">TikTok (@tvsucessomoz) ↗</a>
               </td>
+              <td>
+                <a class="social-link" href="https://www.facebook.com/search/top?q=Gungu%20TV" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
+                <a class="social-link" href="https://www.tiktok.com/search?q=Gungu%20TV" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+              </td>
+              <td>
+                <a class="social-link" href="https://www.facebook.com/search/top?q=Mega%20TV%20Mo%C3%A7ambique" target="_blank" rel="noopener noreferrer">Facebook ↗</a> •
+                <a class="social-link" href="https://www.tiktok.com/search?q=Mega%20TV%20Mocambique" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+              </td>
             </tr>
             <tr>
               <td><strong>Programas no CSV</strong></td>
-              <td><strong>25 programas</strong> (grelha 08h00–22h00)</td>
-              <td><strong>15 programas</strong> (grelha 05h45–22h30)</td>
-              <td><strong>8 programas</strong> (foco social/atualidade)</td>
+              <td><strong>25 programas</strong> (08h00–22h00)</td>
+              <td><strong>15 programas</strong> (05h45–22h30)</td>
+              <td><strong>8 programas</strong> (social/atualidade)</td>
+              <td><strong>4 blocos</strong> (09h30 + cultura/teatro)</td>
+              <td><strong>4 blocos</strong> (realities/variedades)</td>
             </tr>
             <tr>
-              <td><strong>Informativo 13h00</strong></td>
-              <td><em>Telejornal da Tarde</em> (Seg–Sex)</td>
-              <td><em>Jornal da Tarde</em> (Todos os dias)</td>
-              <td><em>Jornal da 1 (1 PM News)</em> (Diário)</td>
-            </tr>
-            <tr>
-              <td><strong>Horário Nobre (~20h00)</strong></td>
-              <td><em>Jornal da Noite</em> (19h55, diário)</td>
-              <td><em>Telejornal</em> (20h00, diário)</td>
-              <td><em>Jornal Principal</em> (Noite)</td>
+              <td><strong>Destaque Editorial</strong></td>
+              <td><em>Jornal da Noite</em> (19h55), ficção e debates</td>
+              <td><em>Telejornal</em> (20h00) e <em>Info Bantu</em></td>
+              <td><em>Casos do Dia</em> e <em>Jornal Principal</em></td>
+              <td><em>Show da Manhã</em> (09h30) e <em>Gunguflix</em></td>
+              <td>Reality shows (<em>Fica em Casa</em>) e música</td>
             </tr>
           </tbody>
         </table>
@@ -733,6 +781,8 @@
           <button class="ch-btn active" data-ch="STV"><img src="assets/logo_stv.jpg" alt="" class="logo-sm" /> STV</button>
           <button class="ch-btn" data-ch="TVM"><img src="assets/logo_tvm.jpg" alt="" class="logo-sm" /> TVM</button>
           <button class="ch-btn" data-ch="TV Sucesso"><img src="assets/logo_tv_sucesso.jpg" alt="" class="logo-sm" /> TV Sucesso</button>
+          <button class="ch-btn" data-ch="Gungu TV"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f97316'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>GT</text></svg>" alt="" class="logo-sm" /> Gungu TV</button>
+          <button class="ch-btn" data-ch="Mega TV"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ec4899'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>MT</text></svg>" alt="" class="logo-sm" /> Mega TV</button>
         </div>
       </div>
 
@@ -785,10 +835,12 @@
     <section id="tab-schedule" class="tab-panel">
       <div class="filters">
         <select id="sched-broadcaster" class="select">
-          <option value="all">Todas as Emissoras (STV + TVM + TV Sucesso)</option>
+          <option value="all">Todas as Emissoras (5 canais)</option>
           <option value="STV" selected>STV (24 programas com horário)</option>
           <option value="TVM">TVM (15 programas com horário)</option>
           <option value="TV Sucesso">TV Sucesso (2 programas com horário fixo)</option>
+          <option value="Gungu TV">Gungu TV (1 programa com horário fixo)</option>
+          <option value="Mega TV">Mega TV (sem horário fixo no CSV)</option>
         </select>
         <select id="sched-genre" class="select">
           <option value="all">Todos os Géneros</option>
@@ -824,11 +876,13 @@
           <option value="STV">STV (30)</option>
           <option value="TVM">TVM (19)</option>
           <option value="TV Sucesso">TV Sucesso (12)</option>
+          <option value="Gungu TV">Gungu TV (8)</option>
+          <option value="Mega TV">Mega TV (8)</option>
         </select>
         <select id="table-category" class="select">
           <option value="all">Todas as Categorias</option>
-          <option value="Redes Sociais">Redes Sociais (13)</option>
-          <option value="Programação">Programação (48)</option>
+          <option value="Redes Sociais">Redes Sociais (21)</option>
+          <option value="Programação">Programação (56)</option>
         </select>
         <button class="btn" id="export-csv-btn">Exportar Filtro (CSV)</button>
       </div>
@@ -876,7 +930,9 @@
     const LOGOS = {
       "STV": "assets/logo_stv.jpg",
       "TVM": "assets/logo_tvm.jpg",
-      "TV Sucesso": "assets/logo_tv_sucesso.jpg"
+      "TV Sucesso": "assets/logo_tv_sucesso.jpg",
+      "Gungu TV": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f97316'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>GT</text></svg>",
+      "Mega TV": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ec4899'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'>MT</text></svg>"
     };
 
     function getSocialUrl(row) {
@@ -901,6 +957,18 @@
         if (p === "Instagram") return "https://www.instagram.com/tvsucessomoz/";
         if (p === "TikTok") return "https://www.tiktok.com/@tvsucessomoz";
         if (p === "Facebook") return "https://www.facebook.com/search/top?q=TV%20Sucesso%20Mo%C3%A7ambique";
+      }
+      if (e === "Gungu TV") {
+        if (p === "YouTube") return "https://www.youtube.com/@gungutelevisao";
+        if (p === "Facebook") return "https://www.facebook.com/search/top?q=Gungu%20TV";
+        if (p === "Instagram") return "https://www.instagram.com/explore/search/keyword/?q=Gungu%20TV%20Mocambique";
+        if (p === "TikTok") return "https://www.tiktok.com/search?q=Gungu%20TV";
+      }
+      if (e === "Mega TV") {
+        if (p === "YouTube") return "https://www.youtube.com/results?search_query=Mega+TV+Mocambique";
+        if (p === "Facebook") return "https://www.facebook.com/search/top?q=Mega%20TV%20Mo%C3%A7ambique";
+        if (p === "Instagram") return "https://www.instagram.com/explore/search/keyword/?q=Mega%20TV%20Mocambique";
+        if (p === "TikTok") return "https://www.tiktok.com/search?q=Mega%20TV%20Mocambique";
       }
       return null;
     }
@@ -985,9 +1053,28 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
       });
     }
 
+    const RAW_GUNGU_MEGA_CSV = `Emissora;Categoria;Elemento_ou_Plataforma;Canal_ou_Conta;Seguidores_ou_Inscritos;Media_Visualizacoes_por_Post;Visualizacoes_Totais_Canal;Horario_ou_Observacoes
+Gungu TV;Redes Sociais;YouTube;Gungu Televisão (@gungutelevisao);3390;N/D;N/D (centenas de vídeos);Canal cultural da Companhia Gungu (Maputo); recortes, entrevistas e debates
+Gungu TV;Redes Sociais;Facebook;Gungu TV / Companhia Gungu;N/D;N/D;N/D;Página oficial ativa com atualizações diárias e antestreias
+Gungu TV;Redes Sociais;Instagram;Gungu TV / Companhia Gungu;N/D;N/D;N/D;Conta oficial ativa com bastidores de teatro e conteúdos curtos
+Gungu TV;Redes Sociais;TikTok;Gungu TV / Companhia Gungu;N/D;N/D;N/D;Conta oficial ativa com clipes curtos e interação juvenil
+Gungu TV;Programação;Show da Manhã;Gungu TV;N/A;N/A;N/A;Segunda a Sexta (09h30) - Entretenimento / Magazine matinal (09h30 às 11h30)
+Gungu TV;Programação;Talk-shows e Debates;Gungu TV;N/A;N/A;N/A;Debate e atualidade social e política de Maputo
+Gungu TV;Programação;Teatro e Séries Nacionais;Gungu TV / Gunguflix;N/A;N/A;N/A;Ficção / Artes cénicas e produções moçambicanas
+Gungu TV;Programação;Documentários e Cultura;Gungu TV;N/A;N/A;N/A;Cultura, poesia, saúde e cinema moçambicano
+Mega TV;Redes Sociais;YouTube;Mega TV Moçambique;N/D;N/D;N/D;Partilha de excertos de debates, reality shows e entretenimento
+Mega TV;Redes Sociais;Facebook;Mega TV Moçambique;N/D;N/D;N/D;Forte interação com o público, bastidores e emissões em direto
+Mega TV;Redes Sociais;Instagram;Mega TV Moçambique;N/D;N/D;N/D;Bastidores de apresentadores e novidades da cultura pop urbana
+Mega TV;Redes Sociais;TikTok;Mega TV Moçambique;N/D;N/D;N/D;Momentos virais de concorrentes de reality shows e entretenimento
+Mega TV;Programação;Reality Shows (ex.: Fica em Casa);Mega TV;N/A;N/A;N/A;Entretenimento / Reality show (principal destaque do canal; 24h)
+Mega TV;Programação;Variedades e Bastidores;Mega TV;N/A;N/A;N/A;Entretenimento / Quotidiano de apresentadores e passatempos
+Mega TV;Programação;Música, Filmes e Seriados;Mega TV;N/A;N/A;N/A;Entretenimento e música / Valorização de artistas nacionais
+Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;Educativo / Inclusão social e blocos informativos`;
+
     const STV_DATA = parseSemicolonCSV(RAW_STV_CSV, "STV");
     const TVM_SUCESSO_DATA = parseSemicolonCSV(RAW_TVM_SUCESSO_CSV, null);
-    const ALL_DATA = [...STV_DATA, ...TVM_SUCESSO_DATA];
+    const GUNGU_MEGA_DATA = parseSemicolonCSV(RAW_GUNGU_MEGA_CSV, null);
+    const ALL_DATA = [...STV_DATA, ...TVM_SUCESSO_DATA, ...GUNGU_MEGA_DATA];
 
     // Tooltip helpers
     const tooltip = document.getElementById("chart-tooltip");
@@ -1110,7 +1197,8 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
 
     function broadcasterBadge(emissora) {
       const logo = LOGOS[emissora];
-      const cls = emissora === "STV" ? "badge-red" : emissora === "TVM" ? "badge-blue" : "badge-emerald";
+      const clsMap = { "STV": "badge-red", "TVM": "badge-blue", "TV Sucesso": "badge-emerald", "Gungu TV": "badge-amber", "Mega TV": "badge-purple" };
+      const cls = clsMap[emissora] || "badge-slate";
       return `<span class="badge ${cls}"><img src="${logo}" alt="${emissora}" class="logo-sm" style="width:16px;height:16px;border-radius:4px;" /> ${emissora}</span>`;
     }
 
@@ -1140,7 +1228,8 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
         { label: "TV Sucesso", value: 570000, display: "570.000", color: "#10b981", note: "@TVSucessomoz • Líder em inscritos" },
         { label: "TVM", value: 115000, display: "115.000", color: "#3b82f6", note: "@tvm.mocambique • Canal público" },
         { label: "STV Principal", value: 88500, display: "88.500", color: "#ef4444", note: "@soicotelevisao • Entretenimento" },
-        { label: "STV Notícias", value: 72300, display: "72.300", color: "#f59e0b", note: "@STVNotícias • Informativo" }
+        { label: "STV Notícias", value: 72300, display: "72.300", color: "#f59e0b", note: "@STVNotícias • Informativo" },
+        { label: "Gungu TV", value: 3390, display: "~3.390", color: "#f97316", note: "@gungutelevisao • Cultura & teatro" }
       ],
       avgViews: [
         { label: "TV Sucesso", value: 27450, display: "~27.450", color: "#10b981", note: "Faixa: 5.900 a 49.000 views/post" },
@@ -1168,7 +1257,9 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
     renderInteractiveBarChart("comp-prog-chart", [
       { label: "STV (Total)", value: 25, display: "25 programas", color: "#ef4444", note: "21 exclusivos STV • 4 STV / STV Notícias" },
       { label: "TVM (Total)", value: 15, display: "15 programas", color: "#3b82f6", note: "Grelha de 05h45 às 22h30" },
-      { label: "TV Sucesso (Total)", value: 8, display: "8 programas", color: "#10b981", note: "Foco em atualidade social e comunitária" }
+      { label: "TV Sucesso (Total)", value: 8, display: "8 programas", color: "#10b981", note: "Foco em atualidade social e comunitária" },
+      { label: "Gungu TV (Total)", value: 4, display: "4 blocos", color: "#f97316", note: "Show da Manhã (09h30), teatro e debates" },
+      { label: "Mega TV (Total)", value: 4, display: "4 blocos", color: "#ec4899", note: "Reality shows, variedades, música e cidadania" }
     ]);
 
     // Individual Channel View
@@ -1223,6 +1314,37 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
           { label: "Inscritos YouTube", value: 570000, display: "570.000", color: "#10b981", note: "@TVSucessomoz" },
           { label: "Seguidores Instagram", value: 290300, display: "290.300", color: "#a855f7", note: "Ranking StarNgage" },
           { label: "Média Views/Post YT", value: 27450, display: "~27.450", color: "#06b6d4", note: "Faixa: 5.900 a 49.000" }
+        ]
+      },
+      "Gungu TV": {
+        title: "Gungu TV — Companhia Gungu",
+        subtitle: "Canal cultural (Maputo) • 8 registos (4 plataformas digitais • 4 blocos)",
+        kpis: [
+          { label: "Inscritos YouTube", value: "~3.390", sub: "@gungutelevisao", color: "#f97316" },
+          { label: "Plataforma Streaming", value: "Gunguflix", sub: "Teatro gravado, séries e produções nacionais", color: "var(--purple)" },
+          { label: "Plataformas Digitais", value: "4", sub: "YouTube, Facebook, Instagram, TikTok", color: "var(--cyan)" },
+          { label: "Blocos Mapeados", value: "4", sub: "Destaque: Show da Manhã (09h30–11h30)", color: "var(--amber)" }
+        ],
+        digitalTitle: "Indicadores Digitais — Gungu TV",
+        digitalDesc: "Presença digital registada",
+        digitalBars: [
+          { label: "Inscritos YouTube (@gungutelevisao)", value: 3390, display: "~3.390", color: "#f97316", note: "Centenas de vídeos publicados" }
+        ]
+      },
+      "Mega TV": {
+        title: "Mega TV — Mega Rádio & Televisão",
+        subtitle: "Canal comercial 24h (fundado em 2021) • DStv 708 / GOtv 93 • 8 registos",
+        kpis: [
+          { label: "Operadoras (TV)", value: "DStv 708", sub: "Também na GOtv (93) e ZAP", color: "#ec4899" },
+          { label: "Formato Principal", value: "Reality Shows", sub: "Ex.: Fica em Casa (entretenimento urbano)", color: "var(--accent)" },
+          { label: "Plataformas Digitais", value: "4", sub: "YouTube, Facebook, Instagram, TikTok", color: "var(--cyan)" },
+          { label: "Blocos Mapeados", value: "4", sub: "Realities, variedades, música e cidadania", color: "var(--amber)" }
+        ],
+        digitalTitle: "Indicadores Digitais — Mega TV",
+        digitalDesc: "Presença digital e distribuição",
+        digitalBars: [
+          { label: "Blocos de Programação", value: 4, display: "4 blocos", color: "#ec4899", note: "Emissão 24h generalista" },
+          { label: "Plataformas Digitais", value: 4, display: "4 redes", color: "#8b5cf6", note: "YouTube, Facebook, Instagram, TikTok" }
         ]
       }
     };
