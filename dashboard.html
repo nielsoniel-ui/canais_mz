@@ -513,54 +513,44 @@
       .filters { flex-direction: column; align-items: stretch; gap: 10px; }
       .input, .select, .filters .btn { width: 100%; max-width: none; min-width: 0; }
       .data-table th, .data-table td { padding: 10px; font-size: 0.82rem; }
-      .assistant-panel { right: 10px; left: 10px; bottom: 74px; width: auto; max-height: 75vh; }
-      .assistant-fab { right: 14px; bottom: 14px; }
+      .gemini-dock { left: 10px; right: 10px; transform: none; width: auto; bottom: 12px; }
+      .gemini-pill { padding: 6px 10px; gap: 8px; }
+      .gemini-scope { font-size: 0.78rem; padding: 4px 6px; }
+      .gemini-drawer { max-height: 62vh; }
     }
 
-    /* Assistente TV-MZ */
-    .assistant-fab {
+    /* Assistente Gemini-style */
+    .container { padding-bottom: 108px; }
+
+    .gemini-dock {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(720px, calc(100vw - 28px));
       z-index: 9000;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--blue), #2563eb);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
-      transition: transform 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .assistant-fab:hover { transform: translateY(-2px); }
 
-    .assistant-panel {
-      position: fixed;
-      right: 22px;
-      bottom: 80px;
-      width: 400px;
-      max-height: 560px;
-      z-index: 9001;
+    .gemini-drawer {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
       display: none;
       flex-direction: column;
+      max-height: 440px;
       overflow: hidden;
     }
-    .assistant-panel.open { display: flex; animation: fadeIn 0.18s ease; }
+    .gemini-drawer.open { display: flex; animation: fadeIn 0.18s ease; }
 
     .assistant-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 12px 16px;
       background: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
     }
@@ -573,9 +563,9 @@
       flex: 1;
     }
     .chat-msg {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.85rem;
       line-height: 1.5;
       max-width: 92%;
     }
@@ -595,38 +585,84 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 4px;
+      margin-top: 8px;
     }
     .qq-btn {
       background: var(--bg-card);
       color: var(--text-muted);
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 999px;
+      padding: 6px 12px;
       font-size: 0.76rem;
       text-align: left;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .qq-btn:hover { color: var(--text); border-color: var(--blue); }
-    .assistant-foot {
+
+    .gemini-pill {
       display: flex;
-      gap: 8px;
-      padding: 10px 12px;
-      border-top: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-    .assistant-foot input {
-      flex: 1;
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      align-items: center;
+      gap: 10px;
+      background: #1e1f22;
+      border: 1px solid #33363b;
+      border-radius: 999px;
       padding: 8px 12px;
-      font-size: 0.85rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] .gemini-pill {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    .gemini-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .gemini-icon-btn:hover {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+    .gemini-icon-btn.send-active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .gemini-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.94rem;
+      padding: 6px 2px;
+    }
+    .gemini-input::placeholder { color: var(--text-muted); }
+
+    .gemini-scope {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
       outline: none;
     }
-    .assistant-foot input:focus { border-color: var(--blue); }
+    .gemini-scope:hover { background: rgba(148, 163, 184, 0.14); color: var(--text); }
+    .gemini-scope option { background: var(--bg-card); color: var(--text); }
   </style>
 </head>
 <body>
@@ -1727,26 +1763,62 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
 
     renderTable();
 
-    // Assistente TV-MZ
-    const assistantFab = document.getElementById("assistant-fab");
-    const assistantPanel = document.getElementById("assistant-panel");
+    // Assistente TV-MZ (Gemini-style dock)
+    const assistantDrawer = document.getElementById("assistant-drawer");
+    const assistantPlus = document.getElementById("assistant-plus");
     const assistantClose = document.getElementById("assistant-close");
     const assistantMessages = document.getElementById("assistant-messages");
     const assistantForm = document.getElementById("assistant-form");
     const assistantInput = document.getElementById("assistant-input");
+    const assistantScope = document.getElementById("assistant-scope");
+    const assistantActionBtn = document.getElementById("assistant-action");
 
-    assistantFab.addEventListener("click", () => {
-      assistantPanel.classList.toggle("open");
-      if (assistantPanel.classList.contains("open")) assistantInput.focus();
+    const MIC_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>`;
+    const SEND_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+
+    assistantPlus.addEventListener("click", () => {
+      assistantDrawer.classList.toggle("open");
     });
-    assistantClose.addEventListener("click", () => assistantPanel.classList.remove("open"));
+    assistantInput.addEventListener("focus", () => {
+      assistantDrawer.classList.add("open");
+    });
+    assistantClose.addEventListener("click", () => {
+      assistantDrawer.classList.remove("open");
+    });
+
+    assistantInput.addEventListener("input", () => {
+      const hasText = assistantInput.value.trim().length > 0;
+      assistantActionBtn.innerHTML = hasText ? SEND_ICON : MIC_ICON;
+      assistantActionBtn.classList.toggle("send-active", hasText);
+      assistantActionBtn.type = hasText ? "submit" : "button";
+    });
+
+    assistantActionBtn.addEventListener("click", () => {
+      if (assistantInput.value.trim().length > 0) return;
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        assistantDrawer.classList.add("open");
+        assistantInput.focus();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "pt-PT";
+      rec.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        assistantInput.value = transcript;
+        handleAsk(transcript);
+        assistantInput.value = "";
+      };
+      rec.start();
+    });
 
     function normalizeText(str) {
       return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
     function answerQuestion(rawQ) {
-      const q = normalizeText(rawQ);
+      const scope = assistantScope.value;
+      const q = normalizeText(scope !== "auto" && !normalizeText(rawQ).includes(normalizeText(scope)) ? `${scope} ${rawQ}` : rawQ);
 
       if (q.includes("maior audiencia") || (q.includes("maior") && q.includes("audiencia")) || q.includes("lider")) {
         return `<strong>Nos dados digitais do painel (YouTube e Instagram):</strong> o canal com maior audiência é a <strong>TV Sucesso</strong>, com <strong>570.000 inscritos</strong>, <strong>104.422.075 visualizações totais</strong> no YouTube (<code>5.900 a 49.000</code> views por transmissão diária) e <strong>290.300 seguidores</strong> no Instagram.<br/><br/><em>Nota:</em> os ficheiros CSV não contêm medições de audiência de antena/TV tradicional (ratings Ibope), apenas dados digitais e programação.`;
@@ -1777,7 +1849,6 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
         • <strong>Gungu TV</strong> e <strong>Mega TV:</strong> <code>N/D</code> em média de views/post nos ficheiros atuais.`;
       }
 
-      // Dynamic lookup by broadcaster or program name
       const channels = ["STV", "TVM", "TV Sucesso", "Gungu TV", "Mega TV"];
       const matchedCh = channels.find((c) => q.includes(normalizeText(c)));
       if (matchedCh) {
@@ -1794,7 +1865,7 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
         return `<strong>${matchedProg.Elemento_ou_Plataforma}</strong> (${matchedProg.Emissora}):<br/>${matchedProg.Horario_ou_Observacoes}`;
       }
 
-      return `Posso responder sobre audiências digitais, popularidade, médias de visualizações e programação dos 5 canais do painel (<strong>STV</strong>, <strong>TVM</strong>, <strong>TV Sucesso</strong>, <strong>Gungu TV</strong> e <strong>Mega TV</strong>). Experimente clicar numa das perguntas sugeridas ou perguntar por um canal específico.`;
+      return `Posso responder sobre audiências digitais, popularidade, médias de visualizações e programação dos 5 canais do painel (<strong>STV</strong>, <strong>TVM</strong>, <strong>TV Sucesso</strong>, <strong>Gungu TV</strong> e <strong>Mega TV</strong>). Clique em <strong>+</strong> ou escolha uma das perguntas sugeridas.`;
     }
 
     function appendMessage(html, type) {
@@ -1808,14 +1879,18 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
     function handleAsk(question) {
       const text = question.trim();
       if (!text) return;
+      assistantDrawer.classList.add("open");
       appendMessage(text, "user");
-      setTimeout(() => appendMessage(answerQuestion(text), "bot"), 150);
+      setTimeout(() => appendMessage(answerQuestion(text), "bot"), 140);
     }
 
     assistantForm.addEventListener("submit", (e) => {
       e.preventDefault();
       handleAsk(assistantInput.value);
       assistantInput.value = "";
+      assistantActionBtn.innerHTML = MIC_ICON;
+      assistantActionBtn.classList.remove("send-active");
+      assistantActionBtn.type = "button";
     });
 
     document.querySelectorAll(".qq-btn").forEach((btn) => {
@@ -1823,34 +1898,46 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
     });
   </script>
 
-  <button id="assistant-fab" class="assistant-fab" type="button" aria-label="Abrir Assistente">
-    💬 Assistente TV·MZ
-  </button>
-
-  <aside id="assistant-panel" class="assistant-panel" aria-label="Assistente de Análise">
-    <div class="assistant-head">
-      <div>
-        <strong style="font-size: 0.95rem;">Assistente TV·MZ</strong>
-        <div style="font-size: 0.74rem; color: var(--text-muted);">Baseado nos dados dos 5 canais</div>
+  <div class="gemini-dock">
+    <aside id="assistant-drawer" class="gemini-drawer" aria-label="Assistente de Análise">
+      <div class="assistant-head">
+        <div>
+          <strong style="font-size: 0.95rem;">Assistente TV·MZ</strong>
+          <div style="font-size: 0.74rem; color: var(--text-muted);">Baseado nos dados dos 5 canais</div>
+        </div>
+        <button id="assistant-close" class="mini-btn" type="button" aria-label="Fechar">✕</button>
       </div>
-      <button id="assistant-close" class="mini-btn" type="button" aria-label="Fechar">✕</button>
-    </div>
-    <div class="assistant-body" id="assistant-messages">
-      <div class="chat-msg bot">
-        Olá! Faça uma pergunta sobre os canais televisivos de Moçambique ou escolha uma das questões frequentes abaixo:
-        <div class="quick-questions">
-          <button type="button" class="qq-btn">Qual é o canal televisivo com maior audiência em Moçambique?</button>
-          <button type="button" class="qq-btn">Qual é o canal televisivo com menor audiência?</button>
-          <button type="button" class="qq-btn">Quantos canais televisivos existem no país?</button>
-          <button type="button" class="qq-btn">Quais são os canais televisivos mais populares?</button>
-          <button type="button" class="qq-btn">Qual é a audiência média de cada canal?</button>
+      <div class="assistant-body" id="assistant-messages">
+        <div class="chat-msg bot">
+          Olá! Faça uma pergunta sobre os canais televisivos de Moçambique ou escolha uma das questões frequentes abaixo:
+          <div class="quick-questions">
+            <button type="button" class="qq-btn">Qual é o canal televisivo com maior audiência em Moçambique?</button>
+            <button type="button" class="qq-btn">Qual é o canal televisivo com menor audiência?</button>
+            <button type="button" class="qq-btn">Quantos canais televisivos existem no país?</button>
+            <button type="button" class="qq-btn">Quais são os canais televisivos mais populares?</button>
+            <button type="button" class="qq-btn">Qual é a audiência média de cada canal?</button>
+          </div>
         </div>
       </div>
-    </div>
-    <form class="assistant-foot" id="assistant-form">
-      <input id="assistant-input" type="text" placeholder="Escreva a sua pergunta..." autocomplete="off" />
-      <button class="btn" type="submit" style="background: var(--blue); border-color: var(--blue); color: #fff;">Enviar</button>
+    </aside>
+
+    <form class="gemini-pill" id="assistant-form">
+      <button id="assistant-plus" class="gemini-icon-btn" type="button" title="Ver perguntas sugeridas" aria-label="Ver perguntas sugeridas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <input id="assistant-input" class="gemini-input" type="text" placeholder="Pergunte ao Assistente TV·MZ" autocomplete="off" />
+      <select id="assistant-scope" class="gemini-scope" aria-label="Canal em foco">
+        <option value="auto">Auto</option>
+        <option value="STV">STV</option>
+        <option value="TVM">TVM</option>
+        <option value="TV Sucesso">TV Sucesso</option>
+        <option value="Gungu TV">Gungu TV</option>
+        <option value="Mega TV">Mega TV</option>
+      </select>
+      <button id="assistant-action" class="gemini-icon-btn" type="button" title="Voz / Enviar" aria-label="Voz ou Enviar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      </button>
     </form>
-  </aside>
+  </div>
 </body>
 </html>
