@@ -423,21 +423,22 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn:hover { background: #273549; }
+    .btn:hover { filter: brightness(1.08); }
 
     /* Weekly Schedule Matrix */
-    .schedule-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
+    .schedule-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
     table.schedule-table { width: 100%; border-collapse: collapse; min-width: 980px; }
     .schedule-table th, .schedule-table td { border: 1px solid var(--border); padding: 10px; vertical-align: top; text-align: left; }
     .schedule-table th {
       background: var(--bg-elevated);
       font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
-      position: sticky; top: 0;
+      position: sticky; top: 0; z-index: 3;
     }
     .schedule-table td.time-col {
-      background: rgba(30, 41, 59, 0.55);
+      background: var(--bg-elevated);
       font-weight: 700; font-size: 0.84rem; color: var(--text);
       width: 82px; white-space: nowrap; text-align: center; vertical-align: middle;
+      position: sticky; left: 0; z-index: 2;
     }
 
     .prog-chip { padding: 7px 9px; border-radius: 8px; margin-bottom: 6px; font-size: 0.78rem; border-left: 3px solid transparent; background: var(--bg-elevated); }
@@ -456,7 +457,7 @@
     .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
     /* Data & Comparison Tables */
-    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
     table.data-table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 0.86rem; }
     .data-table th, .data-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     .data-table th { background: var(--bg-elevated); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
@@ -486,8 +487,30 @@
     }
 
     @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .kpi-value { font-size: 1.55rem; }
+      .container { padding: 16px 12px 48px; }
+      header { gap: 12px; margin-bottom: 16px; padding-bottom: 14px; }
+      .brand { gap: 12px; }
+      .logo-avatar { width: 38px; height: 38px; }
+      h1 { font-size: 1.15rem; line-height: 1.25; }
+      .subtitle { font-size: 0.8rem; }
+      .header-meta { width: 100%; justify-content: space-between; gap: 8px; }
+      .header-meta .pill { font-size: 0.74rem; padding: 5px 10px; }
+      .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+      .tab-btn { padding: 10px 8px; font-size: 0.82rem; text-align: center; }
+      .broadcaster-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+      .kpi-card { padding: 14px; }
+      .kpi-label { font-size: 0.7rem; }
+      .kpi-value { font-size: 1.32rem; }
+      .kpi-sub { font-size: 0.74rem; }
+      .card { padding: 16px; }
+      .channel-hero { padding: 14px; gap: 12px; }
+      .logo-lg { width: 48px; height: 48px; }
+      .channel-pills { width: 100%; }
+      .ch-btn { flex: 1 1 auto; justify-content: center; padding: 8px 12px; font-size: 0.82rem; }
+      .filters { flex-direction: column; align-items: stretch; gap: 10px; }
+      .input, .select, .filters .btn { width: 100%; max-width: none; min-width: 0; }
+      .data-table th, .data-table td { padding: 10px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -984,29 +1007,54 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
     }
     function hideTooltip() { tooltip.style.display = "none"; }
 
-    // Interactive Horizontal SVG Bar Chart
+    // Interactive Horizontal SVG Bar Chart (responsive for mobile & desktop)
+    const CHART_REGISTRY = {};
     function renderInteractiveBarChart(containerId, items) {
+      CHART_REGISTRY[containerId] = items;
       const container = document.getElementById(containerId);
       const maxVal = Math.max(...items.map((i) => i.value), 1);
-      const rowH = 44;
-      const labelW = 190;
-      const chartW = 520;
-      const rightPad = 100;
-      const svgW = labelW + chartW + rightPad;
-      const svgH = items.length * rowH + 16;
+      const isMobile = window.innerWidth <= 640;
 
-      let svg = `<svg class="interactive-svg" viewBox="0 0 ${svgW} ${svgH}">`;
-      items.forEach((item, idx) => {
-        const y = idx * rowH + 10;
-        const barW = Math.max(4, (item.value / maxVal) * chartW);
-        svg += `
-          <text x="${labelW - 12}" y="${y + 18}" text-anchor="end" fill="var(--svg-label)" font-size="12.5" font-weight="600">${item.label}</text>
-          <rect x="${labelW}" y="${y + 4}" width="${chartW}" height="22" rx="6" fill="var(--svg-track)" />
-          <rect class="svg-bar" data-idx="${idx}" x="${labelW}" y="${y + 4}" width="${barW}" height="22" rx="6" fill="${item.color}" />
-          <text x="${labelW + barW + 10}" y="${y + 19}" fill="var(--svg-val)" font-size="12" font-weight="600">${item.display}</text>
-        `;
-      });
-      svg += `</svg>`;
+      let svg = "";
+      if (isMobile) {
+        const rowH = 52;
+        const svgW = 360;
+        const chartW = 265;
+        const svgH = items.length * rowH + 10;
+        svg = `<svg class="interactive-svg" viewBox="0 0 ${svgW} ${svgH}">`;
+        items.forEach((item, idx) => {
+          const y = idx * rowH + 6;
+          const barW = Math.max(6, (item.value / maxVal) * chartW);
+          svg += `
+            <text x="2" y="${y + 13}" fill="var(--svg-label)" font-size="13" font-weight="600">${item.label}</text>
+            <rect x="2" y="${y + 20}" width="${chartW}" height="18" rx="5" fill="var(--svg-track)" />
+            <rect class="svg-bar" data-idx="${idx}" x="2" y="${y + 20}" width="${barW}" height="18" rx="5" fill="${item.color}" />
+            <text x="${chartW + 10}" y="${y + 33}" fill="var(--svg-val)" font-size="12.5" font-weight="700">${item.display}</text>
+          `;
+        });
+        svg += `</svg>`;
+      } else {
+        const rowH = 44;
+        const labelW = 190;
+        const chartW = 520;
+        const rightPad = 100;
+        const svgW = labelW + chartW + rightPad;
+        const svgH = items.length * rowH + 16;
+
+        svg = `<svg class="interactive-svg" viewBox="0 0 ${svgW} ${svgH}">`;
+        items.forEach((item, idx) => {
+          const y = idx * rowH + 10;
+          const barW = Math.max(4, (item.value / maxVal) * chartW);
+          svg += `
+            <text x="${labelW - 12}" y="${y + 18}" text-anchor="end" fill="var(--svg-label)" font-size="12.5" font-weight="600">${item.label}</text>
+            <rect x="${labelW}" y="${y + 4}" width="${chartW}" height="22" rx="6" fill="var(--svg-track)" />
+            <rect class="svg-bar" data-idx="${idx}" x="${labelW}" y="${y + 4}" width="${barW}" height="22" rx="6" fill="${item.color}" />
+            <text x="${labelW + barW + 10}" y="${y + 19}" fill="var(--svg-val)" font-size="12" font-weight="600">${item.display}</text>
+          `;
+        });
+        svg += `</svg>`;
+      }
+
       container.innerHTML = svg;
 
       container.querySelectorAll(".svg-bar").forEach((rect) => {
@@ -1014,8 +1062,21 @@ TV Sucesso;Programação;Moçambique em Concerto;TV Sucesso;N/A;N/A;N/A;Entreten
         rect.addEventListener("mouseenter", (e) => showTooltip(e, item.label, item.display, item.note || ""));
         rect.addEventListener("mousemove", moveTooltip);
         rect.addEventListener("mouseleave", hideTooltip);
+        rect.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showTooltip(e, item.label, item.display, item.note || "");
+        });
       });
     }
+
+    document.addEventListener("click", hideTooltip);
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        Object.entries(CHART_REGISTRY).forEach(([id, items]) => renderInteractiveBarChart(id, items));
+      }, 150);
+    });
 
     function classifyGenre(obs) {
       const s = obs.toLowerCase();
