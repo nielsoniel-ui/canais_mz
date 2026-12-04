@@ -513,7 +513,120 @@
       .filters { flex-direction: column; align-items: stretch; gap: 10px; }
       .input, .select, .filters .btn { width: 100%; max-width: none; min-width: 0; }
       .data-table th, .data-table td { padding: 10px; font-size: 0.82rem; }
+      .assistant-panel { right: 10px; left: 10px; bottom: 74px; width: auto; max-height: 75vh; }
+      .assistant-fab { right: 14px; bottom: 14px; }
     }
+
+    /* Assistente TV-MZ */
+    .assistant-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 9000;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
+      transition: transform 0.16s ease;
+    }
+    .assistant-fab:hover { transform: translateY(-2px); }
+
+    .assistant-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 80px;
+      width: 400px;
+      max-height: 560px;
+      z-index: 9001;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .assistant-panel.open { display: flex; animation: fadeIn 0.18s ease; }
+
+    .assistant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .assistant-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .chat-msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      max-width: 92%;
+    }
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--blue);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .qq-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .qq-btn:hover { color: var(--text); border-color: var(--blue); }
+    .assistant-foot {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .assistant-foot input {
+      flex: 1;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .assistant-foot input:focus { border-color: var(--blue); }
   </style>
 </head>
 <body>
@@ -1592,7 +1705,7 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
       }).join("");
 
       document.getElementById("table-count").textContent =
-        `A mostrar ${rows.length} de ${ALL_DATA.length} registos (stv_dados.csv + tvm_e_tv_sucesso_dados.csv)`;
+        `A mostrar ${rows.length} de ${ALL_DATA.length} registos (stv_dados.csv + tvm_e_tv_sucesso_dados.csv + gungu_e_mega_tv_dados.csv)`;
     }
 
     document.getElementById("table-search").addEventListener("input", renderTable);
@@ -1613,6 +1726,131 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
     });
 
     renderTable();
+
+    // Assistente TV-MZ
+    const assistantFab = document.getElementById("assistant-fab");
+    const assistantPanel = document.getElementById("assistant-panel");
+    const assistantClose = document.getElementById("assistant-close");
+    const assistantMessages = document.getElementById("assistant-messages");
+    const assistantForm = document.getElementById("assistant-form");
+    const assistantInput = document.getElementById("assistant-input");
+
+    assistantFab.addEventListener("click", () => {
+      assistantPanel.classList.toggle("open");
+      if (assistantPanel.classList.contains("open")) assistantInput.focus();
+    });
+    assistantClose.addEventListener("click", () => assistantPanel.classList.remove("open"));
+
+    function normalizeText(str) {
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function answerQuestion(rawQ) {
+      const q = normalizeText(rawQ);
+
+      if (q.includes("maior audiencia") || (q.includes("maior") && q.includes("audiencia")) || q.includes("lider")) {
+        return `<strong>Nos dados digitais do painel (YouTube e Instagram):</strong> o canal com maior audiência é a <strong>TV Sucesso</strong>, com <strong>570.000 inscritos</strong>, <strong>104.422.075 visualizações totais</strong> no YouTube (<code>5.900 a 49.000</code> views por transmissão diária) e <strong>290.300 seguidores</strong> no Instagram.<br/><br/><em>Nota:</em> os ficheiros CSV não contêm medições de audiência de antena/TV tradicional (ratings Ibope), apenas dados digitais e programação.`;
+      }
+
+      if (q.includes("menor audiencia") || (q.includes("menor") && q.includes("audiencia"))) {
+        return `<strong>Entre os canais com métricas numéricas registadas:</strong> a <strong>Gungu TV</strong> apresenta o menor número de inscritos no YouTube (<code>~3.390</code> inscritos em <code>@gungutelevisao</code>), por ser um canal de nicho cultural e teatral.<br/><br/><em>Nota:</em> a <strong>Mega TV</strong> consta com métricas numéricas como <code>N/D</code> nos ficheiros atuais, pelo que não é possível compará-la numericamente.`;
+      }
+
+      if (q.includes("quantos canais") || (q.includes("existem") && q.includes("pais"))) {
+        return `<strong>Neste dashboard estão mapeados 5 canais moçambicanos:</strong> <strong>STV</strong> (incluindo STV Notícias), <strong>TVM</strong>, <strong>TV Sucesso</strong>, <strong>Gungu TV</strong> e <strong>Mega TV</strong> (total de <code>77</code> registos).<br/><br/>A nível nacional em Moçambique existem dezenas de estações entre canais públicos, privados e regionais/temáticos (além destes 5, há outros como TV Miramar, Strong Live, TV Manica, etc.), mas o total oficial atualizado do país não consta nos CSVs deste painel.`;
+      }
+
+      if (q.includes("mais populares") || (q.includes("populares") && q.includes("canais"))) {
+        return `<strong>Ranking de popularidade digital (com base nos dados do painel):</strong><br/>
+        1. <strong>TV Sucesso:</strong> <code>570.000</code> inscritos no YouTube (<code>104,4M</code> views) e <code>290.300</code> no Instagram.<br/>
+        2. <strong>STV:</strong> <code>160.800</code> inscritos somados no YouTube (<code>88.500</code> Principal + <code>72.300</code> STV Notícias), com forte força informativa.<br/>
+        3. <strong>TVM:</strong> <code>115.000</code> inscritos no YouTube (<code>16,0M</code> views) e cobertura pública nacional.<br/>
+        4. <strong>Gungu TV</strong> (<code>~3.390</code> no YouTube, nicho cultural) e <strong>Mega TV</strong> (popular em <em>reality shows</em> e na DStv 708 / GOtv 93; métricas digitais <code>N/D</code>).`;
+      }
+
+      if (q.includes("audiencia media") || q.includes("media de cada canal") || q.includes("media")) {
+        return `<strong>Média de visualizações por publicação no YouTube (dados dos CSVs):</strong><br/>
+        • <strong>TV Sucesso:</strong> <code>5.900 a 49.000</code> views/post (média histórica <code>~11.013</code> views/vídeo).<br/>
+        • <strong>STV Notícias:</strong> <code>~12.000 a 16.000</code> views/post.<br/>
+        • <strong>STV (Principal):</strong> <code>~650 a 1.500</code> views/post.<br/>
+        • <strong>TVM:</strong> <code>1.600 a 3.700</code> views/post (média histórica <code>~2.280</code> views/vídeo).<br/>
+        • <strong>Gungu TV</strong> e <strong>Mega TV:</strong> <code>N/D</code> em média de views/post nos ficheiros atuais.`;
+      }
+
+      // Dynamic lookup by broadcaster or program name
+      const channels = ["STV", "TVM", "TV Sucesso", "Gungu TV", "Mega TV"];
+      const matchedCh = channels.find((c) => q.includes(normalizeText(c)));
+      if (matchedCh) {
+        const chRows = ALL_DATA.filter((d) => d.Emissora === matchedCh);
+        const progs = chRows.filter((d) => d.Categoria === "Programação");
+        const yt = chRows.find((d) => d.Categoria === "Redes Sociais" && d.Elemento_ou_Plataforma.includes("YouTube"));
+        return `<strong>${matchedCh}</strong> tem <code>${chRows.length}</code> registos no painel (${progs.length} programas/blocos).` +
+          (yt ? `<br/>• <strong>YouTube:</strong> ${yt.Canal_ou_Conta} — Inscritos: <code>${yt.Seguidores_ou_Inscritos}</code> | Média/post: <code>${yt.Media_Visualizacoes_por_Post}</code>.` : "") +
+          `<br/>Pode clicar no cartão da <strong>${matchedCh}</strong> ou ir à aba <em>Informação Individual</em> para ver todos os detalhes.`;
+      }
+
+      const matchedProg = ALL_DATA.find((d) => d.Categoria === "Programação" && normalizeText(d.Elemento_ou_Plataforma).includes(q) && q.length >= 4);
+      if (matchedProg) {
+        return `<strong>${matchedProg.Elemento_ou_Plataforma}</strong> (${matchedProg.Emissora}):<br/>${matchedProg.Horario_ou_Observacoes}`;
+      }
+
+      return `Posso responder sobre audiências digitais, popularidade, médias de visualizações e programação dos 5 canais do painel (<strong>STV</strong>, <strong>TVM</strong>, <strong>TV Sucesso</strong>, <strong>Gungu TV</strong> e <strong>Mega TV</strong>). Experimente clicar numa das perguntas sugeridas ou perguntar por um canal específico.`;
+    }
+
+    function appendMessage(html, type) {
+      const div = document.createElement("div");
+      div.className = `chat-msg ${type}`;
+      div.innerHTML = html;
+      assistantMessages.appendChild(div);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    function handleAsk(question) {
+      const text = question.trim();
+      if (!text) return;
+      appendMessage(text, "user");
+      setTimeout(() => appendMessage(answerQuestion(text), "bot"), 150);
+    }
+
+    assistantForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleAsk(assistantInput.value);
+      assistantInput.value = "";
+    });
+
+    document.querySelectorAll(".qq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => handleAsk(btn.textContent));
+    });
   </script>
+
+  <button id="assistant-fab" class="assistant-fab" type="button" aria-label="Abrir Assistente">
+    💬 Assistente TV·MZ
+  </button>
+
+  <aside id="assistant-panel" class="assistant-panel" aria-label="Assistente de Análise">
+    <div class="assistant-head">
+      <div>
+        <strong style="font-size: 0.95rem;">Assistente TV·MZ</strong>
+        <div style="font-size: 0.74rem; color: var(--text-muted);">Baseado nos dados dos 5 canais</div>
+      </div>
+      <button id="assistant-close" class="mini-btn" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="assistant-body" id="assistant-messages">
+      <div class="chat-msg bot">
+        Olá! Faça uma pergunta sobre os canais televisivos de Moçambique ou escolha uma das questões frequentes abaixo:
+        <div class="quick-questions">
+          <button type="button" class="qq-btn">Qual é o canal televisivo com maior audiência em Moçambique?</button>
+          <button type="button" class="qq-btn">Qual é o canal televisivo com menor audiência?</button>
+          <button type="button" class="qq-btn">Quantos canais televisivos existem no país?</button>
+          <button type="button" class="qq-btn">Quais são os canais televisivos mais populares?</button>
+          <button type="button" class="qq-btn">Qual é a audiência média de cada canal?</button>
+        </div>
+      </div>
+    </div>
+    <form class="assistant-foot" id="assistant-form">
+      <input id="assistant-input" type="text" placeholder="Escreva a sua pergunta..." autocomplete="off" />
+      <button class="btn" type="submit" style="background: var(--blue); border-color: var(--blue); color: #fff;">Enviar</button>
+    </form>
+  </aside>
 </body>
 </html>
