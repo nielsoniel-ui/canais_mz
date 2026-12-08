@@ -663,6 +663,47 @@
     }
     .gemini-scope:hover { background: rgba(148, 163, 184, 0.14); color: var(--text); }
     .gemini-scope option { background: var(--bg-card); color: var(--text); }
+
+    /* Auth Modal & Role Badge */
+    .role-pill-admin {
+      background: var(--emerald-soft) !important;
+      border-color: rgba(16, 185, 129, 0.4) !important;
+      color: var(--badge-emerald-txt) !important;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .form-grid .input, .form-grid .select { width: 100%; max-width: none; min-width: 0; }
   </style>
 </head>
 <body>
@@ -685,7 +726,9 @@
       </div>
       <div class="header-meta">
         <span class="pill">Fontes: <strong>3 CSVs</strong> (STV, TVM/Sucesso, Gungu/Mega)</span>
-        <span class="pill">Registos: <strong>77</strong></span>
+        <span class="pill">Registos: <strong id="meta-total">77</strong></span>
+        <span class="pill" id="role-pill">👤 Utilizador</span>
+        <button id="auth-btn" class="btn" type="button">🔐 Entrar (Admin)</button>
         <button id="theme-toggle" class="btn" type="button" aria-label="Alternar tema">☀️ Tema Claro</button>
       </div>
     </header>
@@ -695,6 +738,7 @@
       <button class="tab-btn" data-tab="individual">Informação Individual</button>
       <button class="tab-btn" data-tab="schedule">Grelha Semanal de TV</button>
       <button class="tab-btn" data-tab="table">Base de Dados (77 Registos)</button>
+      <button class="tab-btn" id="admin-tab-btn" data-tab="admin" style="display:none;">🛡️ Painel Admin</button>
     </div>
 
     <!-- TAB 1: COMPARAÇÃO GERAL -->
@@ -1033,7 +1077,7 @@
           <option value="Redes Sociais">Redes Sociais (21)</option>
           <option value="Programação">Programação (56)</option>
         </select>
-        <button class="btn" id="export-csv-btn">Exportar Filtro (CSV)</button>
+        <button class="btn" id="export-csv-btn" style="display:none;">Exportar Filtro (CSV)</button>
       </div>
 
       <div class="table-wrap">
@@ -1055,6 +1099,87 @@
       </div>
       <div style="margin-top: 10px; font-size: 0.82rem; color: var(--text-muted);" id="table-count"></div>
     </section>
+
+    <!-- TAB 5: PAINEL ADMIN (APENAS ADMINISTRADOR) -->
+    <section id="tab-admin" class="tab-panel">
+      <div class="kpi-grid" id="admin-kpis"></div>
+
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Adicionar Novo Registo (Canal, Rede Social ou Programa)</div>
+            <div class="card-desc">Os novos registos atualizam imediatamente os gráficos, grelha semanal, base de dados e o assistente</div>
+          </div>
+          <span class="badge badge-emerald">Modo Admin</span>
+        </div>
+        <form id="admin-add-form">
+          <div class="form-grid">
+            <select id="af-emissora" class="select" required>
+              <option value="STV">STV</option>
+              <option value="TVM">TVM</option>
+              <option value="TV Sucesso">TV Sucesso</option>
+              <option value="Gungu TV">Gungu TV</option>
+              <option value="Mega TV">Mega TV</option>
+            </select>
+            <select id="af-categoria" class="select" required>
+              <option value="Programação">Programação</option>
+              <option value="Redes Sociais">Redes Sociais</option>
+            </select>
+            <input id="af-elemento" class="input" type="text" placeholder="Nome do Programa ou Plataforma" required />
+            <input id="af-canal" class="input" type="text" placeholder="Canal ou Conta (ex.: STV / @conta)" required />
+            <input id="af-seguidores" class="input" type="text" placeholder="Seguidores / Inscritos (ou N/A)" value="N/A" />
+            <input id="af-media" class="input" type="text" placeholder="Média Views/Post (ou N/A)" value="N/A" />
+            <input id="af-totais" class="input" type="text" placeholder="Views Totais / Vídeos (ou N/A)" value="N/A" />
+            <input id="af-obs" class="input" type="text" placeholder="Horário / Observações (ex.: Segunda (20h00) - Debate)" required />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn" style="background: var(--emerald); border-color: var(--emerald); color: #fff;">+ Adicionar Registo</button>
+            <button type="button" id="admin-clear-custom" class="btn">Limpar Registos Adicionados</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Registos Adicionados pelo Admin</div>
+            <div class="card-desc">Guardados localmente no navegador para curadoria rápida</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Emissora</th>
+                <th>Categoria</th>
+                <th>Elemento / Plataforma</th>
+                <th>Horário / Observações</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="admin-custom-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <h2 id="auth-modal-title" style="font-size: 1.15rem; margin-bottom: 6px;">Acesso de Administrador</h2>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">
+        Introduza a palavra-passe de administrador configurada no servidor Vercel (<code>ADMIN_PASSWORD</code>) para desbloquear o Painel Admin e a exportação CSV.
+      </p>
+      <form id="auth-form">
+        <input id="auth-password" class="input" type="password" placeholder="Palavra-passe de Admin" style="width:100%; max-width:none;" required />
+        <div id="auth-error" style="font-size:0.8rem; color:#fca5a5; margin-top:8px; display:none;"></div>
+        <div class="modal-actions">
+          <button type="button" id="auth-cancel" class="btn">Cancelar</button>
+          <button type="submit" class="btn" style="background: var(--blue); border-color: var(--blue); color: #fff;">Entrar</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <div class="gemini-dock">
@@ -2005,6 +2130,179 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
     document.querySelectorAll(".qq-btn").forEach((btn) => {
       btn.addEventListener("click", () => handleAsk(btn.textContent));
     });
+
+    // ==========================================
+    // AUTENTICAÇÃO & PAINEL ADMIN (User vs Admin)
+    // ==========================================
+    const CUSTOM_ROWS_KEY = "tv_mz_custom_rows_v1";
+    let customRows = JSON.parse(localStorage.getItem(CUSTOM_ROWS_KEY) || "[]");
+    let currentRole = "user";
+
+    const rolePill = document.getElementById("role-pill");
+    const authBtn = document.getElementById("auth-btn");
+    const adminTabBtn = document.getElementById("admin-tab-btn");
+    const exportCsvBtn = document.getElementById("export-csv-btn");
+    const authModal = document.getElementById("auth-modal");
+    const authForm = document.getElementById("auth-form");
+    const authPassword = document.getElementById("auth-password");
+    const authError = document.getElementById("auth-error");
+    const authCancel = document.getElementById("auth-cancel");
+
+    function rebuildAllData() {
+      ALL_DATA.length = 0;
+      ALL_DATA.push(...STV_DATA, ...TVM_SUCESSO_DATA, ...GUNGU_MEGA_DATA, ...customRows);
+      document.getElementById("meta-total").textContent = ALL_DATA.length;
+      document.querySelector('.tab-btn[data-tab="table"]').textContent = `Base de Dados (${ALL_DATA.length} Registos)`;
+      renderTable();
+      renderSchedule();
+      const activeCh = document.querySelector(".ch-btn.active")?.dataset.ch || "STV";
+      renderIndividualChannel(activeCh);
+      renderAdminPanel();
+    }
+
+    function applyRole(role) {
+      currentRole = role === "admin" ? "admin" : "user";
+      const isAdmin = currentRole === "admin";
+
+      rolePill.textContent = isAdmin ? "🛡️ Admin" : "👤 Utilizador";
+      rolePill.classList.toggle("role-pill-admin", isAdmin);
+      authBtn.textContent = isAdmin ? "🚪 Terminar Sessão" : "🔐 Entrar (Admin)";
+      adminTabBtn.style.display = isAdmin ? "inline-flex" : "none";
+      exportCsvBtn.style.display = isAdmin ? "inline-flex" : "none";
+
+      if (!isAdmin && document.getElementById("tab-admin").classList.contains("active")) {
+        activateTab("comparison");
+      }
+    }
+
+    async function checkSession() {
+      try {
+        const res = await fetch("/api/auth");
+        if (res.ok) {
+          const data = await res.json();
+          applyRole(data.role);
+          return;
+        }
+      } catch (_) {}
+      applyRole("user");
+    }
+
+    authBtn.addEventListener("click", async () => {
+      if (currentRole === "admin") {
+        try {
+          await fetch("/api/auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "logout" })
+          });
+        } catch (_) {}
+        applyRole("user");
+      } else {
+        authError.style.display = "none";
+        authPassword.value = "";
+        authModal.classList.add("open");
+        authPassword.focus();
+      }
+    });
+
+    authCancel.addEventListener("click", () => authModal.classList.remove("open"));
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) authModal.classList.remove("open");
+    });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.style.display = "none";
+      try {
+        const res = await fetch("/api/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "login", password: authPassword.value })
+        });
+        const data = await res.json();
+        if (res.ok && data.authenticated) {
+          applyRole("admin");
+          authModal.classList.remove("open");
+        } else {
+          authError.textContent = data.error || "Falha na autenticação.";
+          authError.style.display = "block";
+        }
+      } catch (_) {
+        authError.textContent = "O servidor /api/auth não está ativo neste modo local (use Vercel ou vercel dev).";
+        authError.style.display = "block";
+      }
+    });
+
+    function renderAdminPanel() {
+      const ndCount = ALL_DATA.filter((r) =>
+        [r.Seguidores_ou_Inscritos, r.Media_Visualizacoes_por_Post, r.Visualizacoes_Totais_Canal].some((v) => String(v).includes("N/D"))
+      ).length;
+      document.getElementById("admin-kpis").innerHTML = `
+        <div class="kpi-card" style="--kpi-color: var(--emerald);">
+          <div class="kpi-label">Total de Registos Ativos</div>
+          <div class="kpi-value">${ALL_DATA.length}</div>
+          <div class="kpi-sub">Base CSV (77) + Adicionados (${customRows.length})</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--amber);">
+          <div class="kpi-label">Registos com Dados N/D</div>
+          <div class="kpi-value">${ndCount}</div>
+          <div class="kpi-sub">Oportunidades de preenchimento futuro</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--blue);">
+          <div class="kpi-label">Adicionados por Admin</div>
+          <div class="kpi-value">${customRows.length}</div>
+          <div class="kpi-sub">Guardados localmente no navegador</div>
+        </div>
+      `;
+
+      const tbody = document.getElementById("admin-custom-tbody");
+      if (customRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 20px;">Nenhum registo adicional criado nesta sessão.</td></tr>`;
+      } else {
+        tbody.innerHTML = customRows.map((r, idx) => `
+          <tr>
+            <td>${broadcasterBadge(r.Emissora)}</td>
+            <td>${r.Categoria}</td>
+            <td><strong>${r.Elemento_ou_Plataforma}</strong></td>
+            <td>${r.Horario_ou_Observacoes}</td>
+            <td><button type="button" class="mini-btn" onclick="removeCustomRow(${idx})">Remover</button></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    window.removeCustomRow = function(idx) {
+      customRows.splice(idx, 1);
+      localStorage.setItem(CUSTOM_ROWS_KEY, JSON.stringify(customRows));
+      rebuildAllData();
+    };
+
+    document.getElementById("admin-add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      customRows.push({
+        Emissora: document.getElementById("af-emissora").value,
+        Categoria: document.getElementById("af-categoria").value,
+        Elemento_ou_Plataforma: document.getElementById("af-elemento").value.trim(),
+        Canal_ou_Conta: document.getElementById("af-canal").value.trim(),
+        Seguidores_ou_Inscritos: document.getElementById("af-seguidores").value.trim() || "N/A",
+        Media_Visualizacoes_por_Post: document.getElementById("af-media").value.trim() || "N/A",
+        Visualizacoes_Totais_Canal: document.getElementById("af-totais").value.trim() || "N/A",
+        Horario_ou_Observacoes: document.getElementById("af-obs").value.trim()
+      });
+      localStorage.setItem(CUSTOM_ROWS_KEY, JSON.stringify(customRows));
+      e.target.reset();
+      rebuildAllData();
+    });
+
+    document.getElementById("admin-clear-custom").addEventListener("click", () => {
+      customRows = [];
+      localStorage.setItem(CUSTOM_ROWS_KEY, JSON.stringify(customRows));
+      rebuildAllData();
+    });
+
+    if (customRows.length > 0) rebuildAllData();
+    else renderAdminPanel();
+    checkSession();
   </script>
 </body>
 </html>

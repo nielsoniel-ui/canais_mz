@@ -1,3 +1,5 @@
+const { getSessionRole } = require("./auth");
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -9,20 +11,26 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const role = getSessionRole(req);
     const { question, scope, activeTab, theme, systemKnowledge, datasetSummary, history } = req.body || {};
     if (!question || typeof question !== "string") {
       return res.status(400).json({ error: "Missing question" });
     }
 
+    const roleInstruction = role === "admin"
+      ? "Perfil do utilizador atual: ADMINISTRADOR (autenticado). Tem acesso ao Painel Admin (adicionar/remover registos, importar/exportar CSV e gerir lacunas N/D). Podes ajudá-lo também com tarefas de gestão e curadoria de dados."
+      : "Perfil do utilizador atual: UTILIZADOR NORMAL (leitura). Tem acesso à consulta dos canais, gráficos, grelha semanal e assistente, mas não tem acesso ao Painel Admin nem à edição/exportação.";
+
     const systemPrompt = [
       "És o Assistente TV·MZ do sistema Dashboard Televisivo MZ (STV, TVM, TV Sucesso, Gungu TV e Mega TV).",
       "Responde sempre em português de forma clara, concisa e objetiva.",
-      "Tens conhecimento completo tanto da arquitetura/funcionalidades do dashboard como de todos os 77 registos dos 3 ficheiros CSV.",
+      roleInstruction,
+      "Tens conhecimento completo tanto da arquitetura/funcionalidades do dashboard como de todos os registos dos ficheiros CSV.",
       "Baseia-te estritamente nos dados reais fornecidos abaixo; nunca inventes números de audiência (Ibope/TV tradicional não consta nos CSVs; onde estiver N/D, informa que não está disponível).",
       activeTab ? `Separador atual do utilizador: ${activeTab} | Tema atual: ${theme || "dark"}.` : "",
       scope && scope !== "auto" ? `Foco selecionado pelo utilizador: ${scope}.` : "",
       systemKnowledge ? `Conhecimento do sistema:\n${systemKnowledge}` : "",
-      datasetSummary ? `Base de dados completa (77 registos):\n${datasetSummary}` : ""
+      datasetSummary ? `Base de dados completa:\n${datasetSummary}` : ""
     ].filter(Boolean).join("\n\n");
 
     const safeHistory = Array.isArray(history)
