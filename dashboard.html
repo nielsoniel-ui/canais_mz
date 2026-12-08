@@ -1057,6 +1057,48 @@
     </section>
   </div>
 
+  <div class="gemini-dock">
+    <aside id="assistant-drawer" class="gemini-drawer" aria-label="Assistente de Análise">
+      <div class="assistant-head">
+        <div>
+          <strong style="font-size: 0.95rem;">Assistente TV·MZ</strong>
+          <div style="font-size: 0.74rem; color: var(--text-muted);">GPT-OSS-20B • 5 canais moçambicanos</div>
+        </div>
+        <button id="assistant-close" class="mini-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="assistant-body" id="assistant-messages">
+        <div class="chat-msg bot">
+          Olá! Faça uma pergunta sobre os canais televisivos de Moçambique ou escolha uma das questões frequentes abaixo:
+          <div class="quick-questions">
+            <button type="button" class="qq-btn">Qual é o canal televisivo com maior audiência em Moçambique?</button>
+            <button type="button" class="qq-btn">Qual é o canal televisivo com menor audiência?</button>
+            <button type="button" class="qq-btn">Quantos canais televisivos existem no país?</button>
+            <button type="button" class="qq-btn">Quais são os canais televisivos mais populares?</button>
+            <button type="button" class="qq-btn">Qual é a audiência média de cada canal?</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <form class="gemini-pill" id="assistant-form">
+      <button id="assistant-plus" class="gemini-icon-btn" type="button" title="Ver perguntas sugeridas" aria-label="Ver perguntas sugeridas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <input id="assistant-input" class="gemini-input" type="text" placeholder="Pergunte ao Assistente TV·MZ" autocomplete="off" />
+      <select id="assistant-scope" class="gemini-scope" aria-label="Canal em foco">
+        <option value="auto">Auto</option>
+        <option value="STV">STV</option>
+        <option value="TVM">TVM</option>
+        <option value="TV Sucesso">TV Sucesso</option>
+        <option value="Gungu TV">Gungu TV</option>
+        <option value="Mega TV">Mega TV</option>
+      </select>
+      <button id="assistant-action" class="gemini-icon-btn" type="button" title="Voz / Enviar" aria-label="Voz ou Enviar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      </button>
+    </form>
+  </div>
+
   <script>
     // Theme toggle (dark / light) with localStorage persistence
     const themeToggleBtn = document.getElementById("theme-toggle");
@@ -1964,47 +2006,5 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
       btn.addEventListener("click", () => handleAsk(btn.textContent));
     });
   </script>
-
-  <div class="gemini-dock">
-    <aside id="assistant-drawer" class="gemini-drawer" aria-label="Assistente de Análise">
-      <div class="assistant-head">
-        <div>
-          <strong style="font-size: 0.95rem;">Assistente TV·MZ</strong>
-          <div style="font-size: 0.74rem; color: var(--text-muted);">GPT-OSS-20B • 5 canais moçambicanos</div>
-        </div>
-        <button id="assistant-close" class="mini-btn" type="button" aria-label="Fechar">✕</button>
-      </div>
-      <div class="assistant-body" id="assistant-messages">
-        <div class="chat-msg bot">
-          Olá! Faça uma pergunta sobre os canais televisivos de Moçambique ou escolha uma das questões frequentes abaixo:
-          <div class="quick-questions">
-            <button type="button" class="qq-btn">Qual é o canal televisivo com maior audiência em Moçambique?</button>
-            <button type="button" class="qq-btn">Qual é o canal televisivo com menor audiência?</button>
-            <button type="button" class="qq-btn">Quantos canais televisivos existem no país?</button>
-            <button type="button" class="qq-btn">Quais são os canais televisivos mais populares?</button>
-            <button type="button" class="qq-btn">Qual é a audiência média de cada canal?</button>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <form class="gemini-pill" id="assistant-form">
-      <button id="assistant-plus" class="gemini-icon-btn" type="button" title="Ver perguntas sugeridas" aria-label="Ver perguntas sugeridas">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
-      <input id="assistant-input" class="gemini-input" type="text" placeholder="Pergunte ao Assistente TV·MZ" autocomplete="off" />
-      <select id="assistant-scope" class="gemini-scope" aria-label="Canal em foco">
-        <option value="auto">Auto</option>
-        <option value="STV">STV</option>
-        <option value="TVM">TVM</option>
-        <option value="TV Sucesso">TV Sucesso</option>
-        <option value="Gungu TV">Gungu TV</option>
-        <option value="Mega TV">Mega TV</option>
-      </select>
-      <button id="assistant-action" class="gemini-icon-btn" type="button" title="Voz / Enviar" aria-label="Voz ou Enviar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-      </button>
-    </form>
-  </div>
 </body>
 </html>
