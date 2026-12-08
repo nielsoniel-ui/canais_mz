@@ -1865,7 +1865,13 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
         return `<strong>${matchedProg.Elemento_ou_Plataforma}</strong> (${matchedProg.Emissora}):<br/>${matchedProg.Horario_ou_Observacoes}`;
       }
 
-      return `Posso responder sobre audiências digitais, popularidade, médias de visualizações e programação dos 5 canais do painel (<strong>STV</strong>, <strong>TVM</strong>, <strong>TV Sucesso</strong>, <strong>Gungu TV</strong> e <strong>Mega TV</strong>). Clique em <strong>+</strong> ou escolha uma das perguntas sugeridas.`;
+      if (q.includes("sistema") || q.includes("dashboard") || q.includes("funcionalidade") || q.includes("separador") || q.includes("aba") || q.includes("tema") || q.includes("exportar")) {
+        return `<strong>Sobre o Dashboard Televisivo MZ:</strong><br/>
+        • <strong>4 Separadores:</strong> <em>Comparação Geral</em> (cartões clicáveis, KPIs e gráficos SVG interativos), <em>Informação Individual</em> (visão detalhada por canal), <em>Grelha Semanal de TV</em> (matriz horária Seg–Dom com filtros) e <em>Base de Dados (77 Registos)</em> (pesquisa, filtros e botão <strong>Exportar Filtro (CSV)</strong>).<br/>
+        • <strong>Extras:</strong> alternância entre <strong>Tema Claro / Escuro</strong> no topo, hyperlinks diretos para redes sociais e suporte responsivo para telemóvel.`;
+      }
+
+      return `Posso responder sobre audiências digitais, popularidade, médias de visualizações, programação dos 5 canais (<strong>STV</strong>, <strong>TVM</strong>, <strong>TV Sucesso</strong>, <strong>Gungu TV</strong>, <strong>Mega TV</strong>) ou sobre como usar o dashboard. Clique em <strong>+</strong> ou escolha uma das perguntas sugeridas.`;
     }
 
     function appendMessage(html, type) {
@@ -1888,9 +1894,19 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
         .replace(/\n/g, "<br/>");
     }
 
+    const SYSTEM_KNOWLEDGE = [
+      "Arquitetura do sistema: Dashboard Televisivo MZ em HTML/CSS/JS + Vercel Serverless Function (/api/chat com openai/gpt-oss-20b).",
+      "Fontes de dados: stv_dados.csv (30 registos: 5 redes sociais, 25 programas), tvm_e_tv_sucesso_dados.csv (31 registos: TVM 19, TV Sucesso 12) e gungu_e_mega_tv_dados.csv (16 registos: Gungu TV 8, Mega TV 8). Total: 77 registos (21 entradas de redes sociais e 56 programas/blocos).",
+      "KPIs agregados: Total de inscritos YouTube mapeados = 849.190 (570.000 TV Sucesso + 160.800 STV [88.500 Principal + 72.300 Notícias] + 115.000 TVM + 3.390 Gungu TV). TV Sucesso lidera com 104.422.075 views totais (9.482 vídeos) e 290.300 seguidores no Instagram.",
+      "Separadores: 1) Comparação Geral (cartões clicáveis dos 5 canais, KPIs, gráficos SVG interativos com troca de métrica Inscritos / Média Views/Post / Vídeos Publicados e tabela comparativa com links sociais); 2) Informação Individual (seletor por emissora com logótipo, KPIs, gráficos digitais e por género, cartões de redes sociais clicáveis e lista de programas); 3) Grelha Semanal de TV (matriz Segunda a Domingo das 05h45 às 22h30 filtrável por emissora e género, com hora fixa à esquerda no telemóvel); 4) Base de Dados (pesquisa em tempo real, filtros por emissora/categoria e botão Exportar Filtro CSV).",
+      "Recursos de interface: Tema Claro/Escuro persistido em localStorage, layout responsivo para telemóvel com gráficos adaptativos, tooltips ao passar o rato ou tocar, e barra de assistente estilo Ask Gemini com seletor de foco (Auto ou canal específico) e suporte a voz."
+    ].join("\n");
+
     const DATASET_SUMMARY = ALL_DATA.map((r) =>
       `${r.Emissora} | ${r.Categoria} | ${r.Elemento_ou_Plataforma} | ${r.Canal_ou_Conta} | Inscritos/Seg: ${r.Seguidores_ou_Inscritos} | Média: ${r.Media_Visualizacoes_por_Post} | Totais: ${r.Visualizacoes_Totais_Canal} | ${r.Horario_ou_Observacoes}`
     ).join("\n");
+
+    const CHAT_HISTORY = [];
 
     async function handleAsk(question) {
       const text = question.trim();
@@ -1898,6 +1914,8 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
       assistantDrawer.classList.add("open");
       appendMessage(text, "user");
       const botBubble = appendMessage("<span style='color: var(--text-muted);'>A pensar (GPT-OSS-20B)...</span>", "bot");
+      const activeTab = document.querySelector(".tab-btn.active")?.textContent || "Comparação Geral";
+      const theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
 
       try {
         const res = await fetch("/api/chat", {
@@ -1906,13 +1924,18 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
           body: JSON.stringify({
             question: text,
             scope: assistantScope.value,
-            datasetSummary: DATASET_SUMMARY
+            activeTab,
+            theme,
+            systemKnowledge: SYSTEM_KNOWLEDGE,
+            datasetSummary: DATASET_SUMMARY,
+            history: CHAT_HISTORY
           })
         });
 
         if (res.ok) {
           const data = await res.json();
           if (data && data.answer) {
+            CHAT_HISTORY.push({ role: "user", content: text }, { role: "assistant", content: data.answer });
             botBubble.innerHTML = formatModelReply(data.answer);
             assistantMessages.scrollTop = assistantMessages.scrollHeight;
             return;
@@ -1922,7 +1945,9 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
         // Fallback para resposta local se /api/chat não estiver disponível
       }
 
-      botBubble.innerHTML = answerQuestion(text);
+      const fallback = answerQuestion(text);
+      CHAT_HISTORY.push({ role: "user", content: text }, { role: "assistant", content: fallback.replace(/<[^>]+>/g, " ") });
+      botBubble.innerHTML = fallback;
       assistantMessages.scrollTop = assistantMessages.scrollHeight;
     }
 

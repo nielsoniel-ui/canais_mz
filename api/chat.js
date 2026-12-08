@@ -9,18 +9,27 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const { question, scope, datasetSummary } = req.body || {};
+    const { question, scope, activeTab, theme, systemKnowledge, datasetSummary, history } = req.body || {};
     if (!question || typeof question !== "string") {
       return res.status(400).json({ error: "Missing question" });
     }
 
     const systemPrompt = [
-      "És o Assistente TV·MZ do dashboard de canais televisivos de Moçambique (STV, TVM, TV Sucesso, Gungu TV e Mega TV).",
+      "És o Assistente TV·MZ do sistema Dashboard Televisivo MZ (STV, TVM, TV Sucesso, Gungu TV e Mega TV).",
       "Responde sempre em português de forma clara, concisa e objetiva.",
+      "Tens conhecimento completo tanto da arquitetura/funcionalidades do dashboard como de todos os 77 registos dos 3 ficheiros CSV.",
       "Baseia-te estritamente nos dados reais fornecidos abaixo; nunca inventes números de audiência (Ibope/TV tradicional não consta nos CSVs; onde estiver N/D, informa que não está disponível).",
+      activeTab ? `Separador atual do utilizador: ${activeTab} | Tema atual: ${theme || "dark"}.` : "",
       scope && scope !== "auto" ? `Foco selecionado pelo utilizador: ${scope}.` : "",
-      datasetSummary ? `Dados do painel:\n${datasetSummary}` : ""
+      systemKnowledge ? `Conhecimento do sistema:\n${systemKnowledge}` : "",
+      datasetSummary ? `Base de dados completa (77 registos):\n${datasetSummary}` : ""
     ].filter(Boolean).join("\n\n");
+
+    const safeHistory = Array.isArray(history)
+      ? history
+          .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+          .slice(-6)
+      : [];
 
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
@@ -34,10 +43,11 @@ module.exports = async function handler(req, res) {
         model: "openai/gpt-oss-20b",
         messages: [
           { role: "system", content: systemPrompt },
+          ...safeHistory,
           { role: "user", content: question }
         ],
         temperature: 0.3,
-        max_tokens: 600
+        max_tokens: 700
       })
     });
 
