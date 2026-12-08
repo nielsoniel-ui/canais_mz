@@ -1874,14 +1874,56 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
       div.innerHTML = html;
       assistantMessages.appendChild(div);
       assistantMessages.scrollTop = assistantMessages.scrollHeight;
+      return div;
     }
 
-    function handleAsk(question) {
+    function formatModelReply(text) {
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\n/g, "<br/>");
+    }
+
+    const DATASET_SUMMARY = ALL_DATA.map((r) =>
+      `${r.Emissora} | ${r.Categoria} | ${r.Elemento_ou_Plataforma} | ${r.Canal_ou_Conta} | Inscritos/Seg: ${r.Seguidores_ou_Inscritos} | Média: ${r.Media_Visualizacoes_por_Post} | Totais: ${r.Visualizacoes_Totais_Canal} | ${r.Horario_ou_Observacoes}`
+    ).join("\n");
+
+    async function handleAsk(question) {
       const text = question.trim();
       if (!text) return;
       assistantDrawer.classList.add("open");
       appendMessage(text, "user");
-      setTimeout(() => appendMessage(answerQuestion(text), "bot"), 140);
+      const botBubble = appendMessage("<span style='color: var(--text-muted);'>A pensar (GPT-OSS-20B)...</span>", "bot");
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: text,
+            scope: assistantScope.value,
+            datasetSummary: DATASET_SUMMARY
+          })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.answer) {
+            botBubble.innerHTML = formatModelReply(data.answer);
+            assistantMessages.scrollTop = assistantMessages.scrollHeight;
+            return;
+          }
+        }
+      } catch (_) {
+        // Fallback para resposta local se /api/chat não estiver disponível
+      }
+
+      botBubble.innerHTML = answerQuestion(text);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
     }
 
     assistantForm.addEventListener("submit", (e) => {
@@ -1903,7 +1945,7 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
       <div class="assistant-head">
         <div>
           <strong style="font-size: 0.95rem;">Assistente TV·MZ</strong>
-          <div style="font-size: 0.74rem; color: var(--text-muted);">Baseado nos dados dos 5 canais</div>
+          <div style="font-size: 0.74rem; color: var(--text-muted);">GPT-OSS-20B • 5 canais moçambicanos</div>
         </div>
         <button id="assistant-close" class="mini-btn" type="button" aria-label="Fechar">✕</button>
       </div>
