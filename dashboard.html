@@ -88,108 +88,107 @@
       padding: 26px 20px 60px;
     }
 
-    header {
+    header.top-nav {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 16px;
       margin-bottom: 24px;
-      padding-bottom: 20px;
+      padding: 10px 4px 16px;
       border-bottom: 1px solid var(--border);
     }
 
-    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-wordmark {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
 
-    .logo-stack {
+    .logo-stack { display: flex; align-items: center; }
+    .logo-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid var(--bg);
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    .logo-stack .logo-avatar + .logo-avatar { margin-left: -8px; }
+
+    .logo-sm { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; background: #fff; vertical-align: middle; }
+    .logo-md { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; background: #fff; border: 1px solid var(--border-strong); flex-shrink: 0; }
+    .logo-lg { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; background: #fff; border: 2px solid var(--border-strong); flex-shrink: 0; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+
+    /* Center Minimal Nav (Tesla-style) */
+    .tabs {
       display: flex;
       align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
-    .logo-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--bg-card);
-      background: #fff;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: rgba(148, 163, 184, 0.12); color: var(--text); }
+    .tab-btn.active {
+      background: rgba(148, 163, 184, 0.18);
+      color: var(--text);
     }
 
-    .logo-stack .logo-avatar + .logo-avatar {
-      margin-left: -10px;
-    }
-
-    .logo-sm {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      object-fit: cover;
-      background: #fff;
-      vertical-align: middle;
-    }
-
-    .logo-md {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #fff;
-      border: 1px solid var(--border-strong);
+    /* Right Icon Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .logo-lg {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      object-fit: cover;
-      background: #fff;
-      border: 2px solid var(--border-strong);
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    .nav-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+      font-size: 1rem;
     }
-
-    h1 { font-size: 1.48rem; font-weight: 700; letter-spacing: -0.02em; }
-    .subtitle { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
-
-    .header-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-icon-btn:hover {
+      background: rgba(148, 163, 184, 0.14);
+      border-color: var(--border-strong);
+    }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
     .pill strong { color: var(--text); }
-
-    /* Navigation Tabs */
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-
-    .tab-btn {
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
-    }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
@@ -488,17 +487,17 @@
       line-height: 1.6;
     }
 
+    @media (max-width: 900px) {
+      header.top-nav { flex-wrap: wrap; row-gap: 12px; }
+      .tabs { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    }
+
     @media (max-width: 640px) {
-      .container { padding: 16px 12px 48px; }
-      header { gap: 12px; margin-bottom: 16px; padding-bottom: 14px; }
-      .brand { gap: 12px; }
-      .logo-avatar { width: 38px; height: 38px; }
-      h1 { font-size: 1.15rem; line-height: 1.25; }
-      .subtitle { font-size: 0.8rem; }
-      .header-meta { width: 100%; justify-content: space-between; gap: 8px; }
-      .header-meta .pill { font-size: 0.74rem; padding: 5px 10px; }
-      .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
-      .tab-btn { padding: 10px 8px; font-size: 0.82rem; text-align: center; }
+      .container { padding: 14px 12px 48px; }
+      header.top-nav { margin-bottom: 16px; padding-bottom: 12px; }
+      .brand-wordmark { font-size: 0.92rem; letter-spacing: 0.14em; }
+      .logo-avatar { width: 24px; height: 24px; }
+      .tab-btn { padding: 7px 11px; font-size: 0.82rem; }
       .broadcaster-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 14px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
       .kpi-card { padding: 14px; }
@@ -710,7 +709,7 @@
   <div id="chart-tooltip"></div>
 
   <div class="container">
-    <header>
+    <header class="top-nav">
       <div class="brand">
         <div class="logo-stack">
           <img src="assets/logo_stv.jpg" alt="STV" class="logo-avatar" />
@@ -719,27 +718,28 @@
           <img src="assets/logo_gungu_tv.jpg" alt="Gungu TV" class="logo-avatar" />
           <img src="assets/logo_mega_tv.jpg" alt="Mega TV" class="logo-avatar" />
         </div>
-        <div>
-          <h1>Dashboard Televisivo MZ — STV, TVM, TV Sucesso, Gungu TV &amp; Mega TV</h1>
-          <div class="subtitle">Comparação entre emissoras, análise individual, grelha semanal e base de dados completa</div>
-        </div>
+        <span class="brand-wordmark">TV · MZ</span>
       </div>
-      <div class="header-meta">
-        <span class="pill">Fontes: <strong>3 CSVs</strong> (STV, TVM/Sucesso, Gungu/Mega)</span>
-        <span class="pill">Registos: <strong id="meta-total">77</strong></span>
-        <span class="pill" id="role-pill">👤 Utilizador</span>
-        <button id="auth-btn" class="btn" type="button">🔐 Entrar (Admin)</button>
-        <button id="theme-toggle" class="btn" type="button" aria-label="Alternar tema">☀️ Tema Claro</button>
+
+      <nav class="tabs" role="tablist" aria-label="Navegação principal">
+        <button class="tab-btn active" data-tab="comparison">Comparação</button>
+        <button class="tab-btn" data-tab="individual">Canais</button>
+        <button class="tab-btn" data-tab="schedule">Grelha TV</button>
+        <button class="tab-btn" data-tab="table">Base de Dados (<span id="meta-total">77</span>)</button>
+        <button class="tab-btn" id="admin-tab-btn" data-tab="admin" style="display:none;">Painel Admin</button>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="pill" id="role-pill" title="Perfil atual">👤 Utilizador</span>
+        <button id="nav-help-btn" class="nav-icon-btn" type="button" title="Abrir Assistente TV·MZ" aria-label="Assistente">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button id="theme-toggle" class="nav-icon-btn" type="button" title="Alternar Tema Claro / Escuro" aria-label="Alternar tema">☀️</button>
+        <button id="auth-btn" class="nav-icon-btn" type="button" title="Entrar como Administrador" aria-label="Conta / Admin">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
       </div>
     </header>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="comparison">Comparação Geral</button>
-      <button class="tab-btn" data-tab="individual">Informação Individual</button>
-      <button class="tab-btn" data-tab="schedule">Grelha Semanal de TV</button>
-      <button class="tab-btn" data-tab="table">Base de Dados (77 Registos)</button>
-      <button class="tab-btn" id="admin-tab-btn" data-tab="admin" style="display:none;">🛡️ Painel Admin</button>
-    </div>
 
     <!-- TAB 1: COMPARAÇÃO GERAL -->
     <section id="tab-comparison" class="tab-panel active">
@@ -1230,13 +1230,18 @@
     function applyTheme(theme) {
       if (theme === "light") {
         document.documentElement.setAttribute("data-theme", "light");
-        themeToggleBtn.textContent = "🌙 Tema Escuro";
+        themeToggleBtn.textContent = "🌙";
+        themeToggleBtn.title = "Mudar para Tema Escuro";
       } else {
         document.documentElement.removeAttribute("data-theme");
-        themeToggleBtn.textContent = "☀️ Tema Claro";
+        themeToggleBtn.textContent = "☀️";
+        themeToggleBtn.title = "Mudar para Tema Claro";
       }
       localStorage.setItem("tv_mz_theme", theme);
     }
+    document.getElementById("nav-help-btn")?.addEventListener("click", () => {
+      document.getElementById("assistant-drawer")?.classList.toggle("open");
+    });
     applyTheme(localStorage.getItem("tv_mz_theme") || "dark");
     themeToggleBtn.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
@@ -2152,7 +2157,6 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
       ALL_DATA.length = 0;
       ALL_DATA.push(...STV_DATA, ...TVM_SUCESSO_DATA, ...GUNGU_MEGA_DATA, ...customRows);
       document.getElementById("meta-total").textContent = ALL_DATA.length;
-      document.querySelector('.tab-btn[data-tab="table"]').textContent = `Base de Dados (${ALL_DATA.length} Registos)`;
       renderTable();
       renderSchedule();
       const activeCh = document.querySelector(".ch-btn.active")?.dataset.ch || "STV";
@@ -2166,7 +2170,8 @@ Mega TV;Programação;Parcerias e Cidadania (ex.: TV Surdo);Mega TV;N/A;N/A;N/A;
 
       rolePill.textContent = isAdmin ? "🛡️ Admin" : "👤 Utilizador";
       rolePill.classList.toggle("role-pill-admin", isAdmin);
-      authBtn.textContent = isAdmin ? "🚪 Terminar Sessão" : "🔐 Entrar (Admin)";
+      authBtn.title = isAdmin ? "Terminar Sessão (Admin)" : "Entrar como Administrador";
+      authBtn.style.borderColor = isAdmin ? "var(--emerald)" : "transparent";
       adminTabBtn.style.display = isAdmin ? "inline-flex" : "none";
       exportCsvBtn.style.display = isAdmin ? "inline-flex" : "none";
 
